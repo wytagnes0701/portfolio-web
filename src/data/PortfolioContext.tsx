@@ -1,407 +1,77 @@
-import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
-import { signInWithEmailAndPassword, signOut } from 'firebase/auth'
-import { child, get, ref as dbRef } from 'firebase/database'
-import { ensureInitialized, fetchAndActivate, getValue } from 'firebase/remote-config'
-import { sortWorkingExperience } from './experience'
-import { getFirebase, isFirebaseConfigured } from './firebase'
-import { decodeRtdbNewlines } from '../lib/format'
-import { localPortfolioUrl } from './portfolio-images'
+import { useEffect, useState, type ReactNode } from 'react'
 import { PortfolioContext } from './portfolio-context'
-import type {
-  EduItem,
-  ExpItem,
-  MasterAccountInfo,
-  PortfolioItem,
-  PortfolioSnapshot,
-  YoutubeChannel,
-  YoutubeLiveStats,
-  YoutubeLiveVideo,
-  YoutubeSocial,
-  YoutubeVideo,
-} from './types'
-import {
-  emptyYoutubeChannel,
-  emptyYoutubeSocial,
-  fetchYoutubeLive,
-} from './youtube'
+import { parseSnapshot } from './snapshot'
+import type { PortfolioSnapshot, YoutubeLiveData } from './types'
+import { emptyYoutubeSocial, fetchYoutubeLive } from './youtube'
 
-const emptySnapshot: PortfolioSnapshot = {
-  portfolios: [],
-  education: [],
-  workingExperience: [],
-  youtubeChannel: emptyYoutubeChannel,
-}
-
-function asNumber(value: unknown): number | null {
-  if (typeof value === 'number') return value
-  if (typeof value === 'string' && value.trim() !== '' && !Number.isNaN(Number(value))) {
-    return Number(value)
-  }
-  return null
-}
-
-function asString(value: unknown): string {
-  if (typeof value === 'string') return decodeRtdbNewlines(value)
-  if (typeof value === 'number') return String(value)
-  return ''
-}
-
-function splitLines(value: unknown): string[] {
-  if (Array.isArray(value)) return value.map((item) => asString(item)).filter(Boolean)
-  if (typeof value === 'string' && value.length > 0) return asString(value).split('\n').filter(Boolean)
-  return []
-}
-
-function asStringList(value: unknown): string[] {
-  if (Array.isArray(value)) return value.map((item) => asString(item)).filter(Boolean)
-  if (typeof value === 'string' && value.length > 0) return asString(value).split('\n').filter(Boolean)
-  if (value && typeof value === 'object') {
-    return Object.values(value as Record<string, unknown>)
-      .map((item) => asString(item))
-      .filter(Boolean)
-  }
-  return []
-}
-
-function asIntList(value: unknown): number[] {
-  if (!Array.isArray(value)) return []
-  return value
-    .map((item) => asNumber(item))
-    .filter((item): item is number => item != null)
-}
-
-function parsePortfolio(raw: Record<string, unknown>): PortfolioItem | null {
-  const id = asNumber(raw.ID ?? raw.Id)
-  if (id == null) return null
-  return {
-    id,
-    title: asString(raw.Title),
-    basicInfo: asString(raw.BasicInfo),
-    description: splitLines(raw.Description),
-    furtherInfo: splitLines(raw.FurtherInfo),
-    cover: asString(raw.Cover) || null,
-    imgURL: splitLines(raw.ImgURL),
-    tagIndex: asIntList(raw.TagIndex),
-    vidURL: splitLines(raw.VidURL),
-    typeID: asNumber(raw.TypeID),
-  }
-}
-
-function parseEducation(raw: Record<string, unknown>): EduItem | null {
-  const id = asNumber(raw.Id ?? raw.ID)
-  if (id == null) return null
-  return {
-    id,
-    year: asString(raw.Year),
-    title: asString(raw.Title),
-    subTitle: asString(raw.Subtitle ?? raw.SubTitle),
-    description: asString(raw.Description),
-  }
-}
-
-function parseExperience(raw: Record<string, unknown>): ExpItem | null {
-  const id = asNumber(raw.Id ?? raw.ID)
-  if (id == null) return null
-  return {
-    id,
-    year: splitLines(raw.Year),
-    title: splitLines(raw.Title),
-    description: asString(raw.Description),
-    category: '',
-  }
-}
-
-function parseYoutubeVideo(raw: unknown): YoutubeVideo | null {
-  if (!raw || typeof raw !== 'object') return null
-  const source = raw as Record<string, unknown>
-  const id = asString(source.Id)
-  if (!id) return null
-  return {
-    id,
-    title: asString(source.Title),
-    tags: asStringList(source.Tags),
-  }
-}
-
-function parseYoutubeVideos(raw: unknown): YoutubeVideo[] {
-  if (!raw || typeof raw !== 'object') return []
-  return Object.entries(raw as Record<string, unknown>)
-    .sort(([left], [right]) => {
-      const leftIndex = Number.parseInt(left, 10)
-      const rightIndex = Number.parseInt(right, 10)
-      const leftValid = !Number.isNaN(leftIndex)
-      const rightValid = !Number.isNaN(rightIndex)
-      if (leftValid && rightValid) return leftIndex - rightIndex
-      if (leftValid) return -1
-      if (rightValid) return 1
-      return left.localeCompare(right)
-    })
-    .map(([, value]) => parseYoutubeVideo(value))
-    .filter((video): video is YoutubeVideo => video != null)
-}
-
-function parseYoutubeChannel(raw: unknown): YoutubeChannel {
-  if (!raw || typeof raw !== 'object') return emptyYoutubeChannel
-  const source = raw as Record<string, unknown>
-  return {
-    handle: asString(source.Handle),
-    channelId: asString(source.ChannelId),
-    subscriberCount: asString(source.SubscriberCount),
-    videoCount: asString(source.VideoCount),
-    viewCount: asString(source.ViewCount),
-    joinedDate: asString(source.JoinedDate),
-    creatorName: asString(source.CreatorName),
-    creatorBio: asString(source.CreatorBio),
-    channelName: asString(source.ChannelName),
-    slogan: asString(source.Slogan),
-    description: asString(source.Description),
-    collabInvite: asString(source.CollabInvite),
-    collabEmail: asString(source.CollabEmail),
-    pillars: asStringList(source.Pillars),
-    tags: asStringList(source.Tags),
-    videos: parseYoutubeVideos(source.Videos),
-  }
-}
-
-function parseContact(raw: unknown): MasterAccountInfo | null {
-  if (!raw || typeof raw !== 'object') return null
-  const source = raw as Record<string, unknown>
-  const info: MasterAccountInfo = {
-    whatsApp: asString(source.WhatsApp),
-    email: asString(source.Email),
-    linkedIn: asString(source.LinkedIn),
-    web: asString(source.Web),
-  }
-  if (!info.whatsApp && !info.email && !info.linkedIn && !info.web) return null
-  return info
-}
-
-function snapshotToList(value: unknown): Record<string, unknown>[] {
-  if (Array.isArray(value)) {
-    return value.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === 'object')
-  }
-  if (!value || typeof value !== 'object') return []
-  return Object.values(value as Record<string, unknown>).filter(
-    (item): item is Record<string, unknown> => Boolean(item) && typeof item === 'object',
-  )
-}
-
-function snapshotToOrderedList(value: unknown): Record<string, unknown>[] {
-  if (Array.isArray(value)) {
-    return value.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === 'object')
-  }
-  if (!value || typeof value !== 'object') return []
-  return Object.entries(value as Record<string, unknown>)
-    .sort(([left], [right]) => {
-      const leftIndex = Number.parseInt(left, 10)
-      const rightIndex = Number.parseInt(right, 10)
-      const leftValid = !Number.isNaN(leftIndex)
-      const rightValid = !Number.isNaN(rightIndex)
-      if (leftValid && rightValid) return leftIndex - rightIndex
-      if (leftValid) return -1
-      if (rightValid) return 1
-      return left.localeCompare(right)
-    })
-    .map(([, item]) => item)
-    .filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === 'object')
-}
-
-function readJsonObject(raw: string): Record<string, unknown> | null {
-  if (!raw.trim()) return null
-  try {
-    const parsed: unknown = JSON.parse(raw)
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null
-    return parsed as Record<string, unknown>
-  } catch {
-    return null
-  }
-}
-
-function readField(source: Record<string, unknown>, ...keys: string[]) {
-  const lookup = Object.fromEntries(
-    Object.entries(source).map(([key, value]) => [key.toLowerCase(), value]),
-  )
-  for (const key of keys) {
-    const value = lookup[key.toLowerCase()]
-    if (typeof value === 'string' && value.length > 0) return value
-    if (typeof value === 'number') return String(value)
-  }
-  return ''
-}
-
-function parseYoutubeSocial(raw: string): YoutubeSocial {
-  const source = readJsonObject(raw)
-  if (!source) return emptyYoutubeSocial
-  return {
-    channelUrl: readField(source, 'ChannelUrl'),
-    instagramUrl: readField(source, 'InstagramUrl'),
-    facebookUrl: readField(source, 'FacebookUrl'),
-    instagramHandle: readField(source, 'InstagramHandle'),
-    facebookHandle: readField(source, 'FacebookHandle'),
-  }
-}
-
-function withTimeout<T>(promise: Promise<T>, ms: number, message: string): Promise<T> {
-  return new Promise((resolve, reject) => {
-    const timer = window.setTimeout(() => reject(new Error(message)), ms)
-    promise.then(
-      (value) => {
-        window.clearTimeout(timer)
-        resolve(value)
-      },
-      (error) => {
-        window.clearTimeout(timer)
-        reject(error)
-      },
-    )
+async function readPublicPortfolio(signal: AbortSignal) {
+  const base = import.meta.env.VITE_FIREBASE_DATABASE_URL?.replace(/\/$/, '')
+  if (!base) throw new Error('Missing database URL')
+  const response = await fetch(`${base}/publicPortfolio.json`, {
+    signal, credentials: 'omit', cache: 'no-store',
   })
-}
-
-function resolveLocalImage(name: string | null | undefined) {
-  return localPortfolioUrl(name)
+  if (!response.ok) throw new Error('Portfolio unavailable')
+  return parseSnapshot(await response.json())
 }
 
 export function PortfolioProvider({ children }: { children: ReactNode }) {
-  const [snapshot, setSnapshot] = useState<PortfolioSnapshot>(emptySnapshot)
-  const [accountInfo, setAccountInfo] = useState<MasterAccountInfo | null>(null)
-  const [youtubeSocial, setYoutubeSocial] = useState<YoutubeSocial>(emptyYoutubeSocial)
-  const [liveStats, setLiveStats] = useState<YoutubeLiveStats | null>(null)
-  const [liveVideos, setLiveVideos] = useState<YoutubeLiveVideo[]>([])
-  const [loginEmail, setLoginEmail] = useState('')
-  const [isReady, setIsReady] = useState(false)
-  const liveLoadId = useRef(0)
+  const [snapshot, setSnapshot] = useState<PortfolioSnapshot | null>(null)
+  const [live, setLive] = useState<YoutubeLiveData | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
-  const fetchConfig = useCallback(async () => {
-    if (!isFirebaseConfigured()) {
-      throw new Error('missing-config')
+  useEffect(() => {
+    const controller = new AbortController()
+    const timer = window.setTimeout(() => controller.abort(), 15000)
+    let active = true
+    readPublicPortfolio(controller.signal).then(data => {
+      if (active) setSnapshot(data)
+    }).catch(() => {
+      if (active) setFailed(true)
+    }).finally(() => window.clearTimeout(timer))
+    return () => {
+      active = false
+      controller.abort()
+      window.clearTimeout(timer)
     }
-    const { remoteConfig } = getFirebase()
-    await fetchAndActivate(remoteConfig)
-    await ensureInitialized(remoteConfig)
-    const nextSocial = parseYoutubeSocial(getValue(remoteConfig, 'youtube_social').asString())
-    setYoutubeSocial(nextSocial)
-  }, [])
+  }, [attempt])
 
-  const loadAll = useCallback(async () => {
-    const { database } = getFirebase()
-    const root = dbRef(database)
-    const [workingSnap, educationSnap, portfolioSnap, youtubeSnap, contactSnap] = await withTimeout(
-      Promise.all([
-        get(child(root, 'WorkingExperience')),
-        get(child(root, 'Education')),
-        get(child(root, 'Portfolio')),
-        get(child(root, 'YoutubeChannel')),
-        get(child(root, 'Contact')),
-      ]),
-      20000,
-      'Database timeout',
-    )
-    const workingExperience = sortWorkingExperience(
-      snapshotToList(workingSnap.val())
-        .map(parseExperience)
-        .filter((item): item is ExpItem => item != null),
-    )
-    const education = snapshotToList(educationSnap.val())
-      .map(parseEducation)
-      .filter((item): item is EduItem => item != null)
-      .sort((a, b) => b.id - a.id)
-    const portfolios = snapshotToOrderedList(portfolioSnap.val())
-      .map(parsePortfolio)
-      .filter((item): item is PortfolioItem => item != null)
-      .map((item) => ({
-        ...item,
-        cover: resolveLocalImage(item.cover),
-        imgURL: item.imgURL.map((name) => resolveLocalImage(name)).filter((url): url is string => Boolean(url)),
-      }))
-    const youtubeChannel = parseYoutubeChannel(youtubeSnap.val())
-    const contact = parseContact(contactSnap.val())
-    setSnapshot({
-      portfolios,
-      education,
-      workingExperience,
-      youtubeChannel,
+  const handle = snapshot?.youtubeChannel.handle
+  const channelId = snapshot?.youtubeChannel.channelId
+  useEffect(() => {
+    if (!handle) return
+    let active = true
+    void fetchYoutubeLive(handle, channelId).then(data => {
+      if (active) setLive(data)
     })
-    setAccountInfo(contact)
-    setLiveStats(null)
-    setLiveVideos([])
-    setIsReady(true)
-    const loadId = liveLoadId.current + 1
-    liveLoadId.current = loadId
-    void fetchYoutubeLive(youtubeChannel.handle, youtubeChannel.channelId).then((live) => {
-      if (liveLoadId.current !== loadId) return
-      setLiveStats(live?.stats ?? null)
-      setLiveVideos(live?.videos ?? [])
-    })
-  }, [])
+    return () => { active = false }
+  }, [handle, channelId])
 
-  const login = useCallback(
-    async (email: string, password: string) => {
-      const { auth } = getFirebase()
-      await signInWithEmailAndPassword(auth, email, password)
-      try {
-        await loadAll()
-      } catch (error) {
-        await signOut(auth)
-        throw error
-      }
-      setLoginEmail(email)
-    },
-    [loadAll],
+  if (!snapshot) return (
+    <main className="desk-bg grid min-h-dvh place-content-center gap-5 p-6 text-center">
+      {failed ? (
+        <>
+          <p role="alert">The portfolio couldn’t load. Check your connection and try again.</p>
+          <button className="btn-plain" onClick={() => {
+            setFailed(false)
+            setAttempt(n => n + 1)
+          }}>Try again</button>
+          <a className="underline" href={import.meta.env.BASE_URL + 'demo.html'}>Browse sample projects</a>
+        </>
+      ) : <p role="status">Loading portfolio…</p>}
+    </main>
   )
 
-  const logout = useCallback(async () => {
-    if (isFirebaseConfigured()) {
-      await signOut(getFirebase().auth)
-    }
-    setSnapshot(emptySnapshot)
-    setAccountInfo(null)
-    setLiveStats(null)
-    setLiveVideos([])
-    liveLoadId.current += 1
-    setLoginEmail('')
-    setIsReady(false)
-  }, [])
-
-  const getProject = useCallback(
-    (id: number) => snapshot.portfolios.find((item) => item.id === id),
-    [snapshot.portfolios],
-  )
-
-  const resolveGallery = useCallback(async (item: PortfolioItem) => {
-    const cover = item.cover ? [item.cover] : []
-    return [...cover, ...item.imgURL]
-  }, [])
-
-  const value = useMemo(
-    () => ({
+  return (
+    <PortfolioContext.Provider value={{
       snapshot,
-      accountInfo,
-      youtubeSocial,
-      liveStats,
-      liveVideos,
-      loginEmail,
-      isReady,
-      fetchConfig,
-      login,
-      logout,
-      getProject,
-      resolveGallery,
-    }),
-    [
-      snapshot,
-      accountInfo,
-      youtubeSocial,
-      liveStats,
-      liveVideos,
-      loginEmail,
-      isReady,
-      fetchConfig,
-      login,
-      logout,
-      getProject,
-      resolveGallery,
-    ],
+      youtubeSocial: { ...emptyYoutubeSocial, channelUrl: 'https://www.youtube.com/' + handle },
+      liveStats: live?.stats ?? null,
+      liveVideos: live?.videos ?? [],
+      getProject: id => snapshot.portfolios.find(item => item.id === id),
+      async resolveGallery(item) { return item.cover ? [item.cover, ...item.imgURL] : item.imgURL },
+    }}>
+      {children}
+    </PortfolioContext.Provider>
   )
-
-  return <PortfolioContext.Provider value={value}>{children}</PortfolioContext.Provider>
 }

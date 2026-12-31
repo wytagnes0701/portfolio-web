@@ -68,21 +68,11 @@ export function SiteHeader() {
   )
 }
 
-export function SiteFooter({
-  onLogout,
-  email,
-}: {
-  onLogout: () => void
-  email: string
-}) {
+export function SiteFooter() {
   return (
     <footer className="py-12 text-center copy-muted">
       <p>{strings.footerCopy}</p>
       <p className="mt-1">{strings.footerFrom}</p>
-      {email ? <p className="mt-3 text-xs">{email}</p> : null}
-      <button type="button" onClick={onLogout} className="mt-3 text-xs underline">
-        {strings.labelLogout}
-      </button>
     </footer>
   )
 }

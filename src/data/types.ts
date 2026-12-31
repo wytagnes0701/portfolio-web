@@ -27,13 +27,6 @@ export type EduItem = {
   description: string
 }
 
-export type MasterAccountInfo = {
-  whatsApp: string
-  email: string
-  linkedIn: string
-  web: string
-}
-
 export type YoutubeVideo = {
   id: string
   title: string
@@ -52,8 +45,6 @@ export type YoutubeChannel = {
   channelName: string
   slogan: string
   description: string
-  collabInvite: string
-  collabEmail: string
   pillars: string[]
   tags: string[]
   videos: YoutubeVideo[]

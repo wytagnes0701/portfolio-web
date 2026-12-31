@@ -21,8 +21,6 @@ export const emptyYoutubeChannel: YoutubeChannel = {
   channelName: '',
   slogan: '',
   description: '',
-  collabInvite: '',
-  collabEmail: '',
   pillars: [],
   tags: [],
   videos: [],

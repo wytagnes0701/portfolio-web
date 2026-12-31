@@ -7,7 +7,7 @@ import { emptyYoutubeChannel, emptyYoutubeSocial } from './data/youtube'
 import { portfolioRoutes } from './portfolioRoutes'
 import './index.css'
 
-// Keep the public sample independent of the signed-in provider and all cloud clients.
+// Keep the public sample independent of the live provider and all cloud clients.
 const samples = [
   ['Harbour Walk', '2023', 'Plan a waterfront walk with stops for sketches and coffee.'],
   ['Paper Trails', '2022', 'Organise a week of field notes into a pocket travel diary.'],
@@ -37,11 +37,7 @@ const sample: PortfolioContextValue = {
       pillars: ['行程規劃', '住宿評測', '交通攻略'], tags: ['京都', '東京', '大阪'],
     },
   },
-  accountInfo: null, youtubeSocial: emptyYoutubeSocial, liveStats: null, liveVideos: [],
-  loginEmail: '', isReady: true,
-  async fetchConfig() {},
-  async login() { throw new Error('Sign-in is disabled in the sample') },
-  async logout() {},
+  youtubeSocial: emptyYoutubeSocial, liveStats: null, liveVideos: [],
   getProject: id => portfolios.find(item => item.id === id),
   async resolveGallery(item) { return item.cover ? [item.cover, ...item.imgURL] : item.imgURL },
 }
@@ -51,7 +47,7 @@ createRoot(document.getElementById('root')!).render(
     <HashRouter>
       <ScrollOnRouteChange />
       <aside className="bg-techo-blue py-2 text-center text-sm text-ink">
-        Sample data · <a className="underline" href={import.meta.env.BASE_URL}>Sign in to the portfolio</a>
+        Sample data · <a className="underline" href={import.meta.env.BASE_URL}>Visit the live portfolio</a>
       </aside>
       <SiteHeader />
       <main>

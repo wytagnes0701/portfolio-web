@@ -1,6 +1,5 @@
 import { createContext, useContext } from 'react'
 import type {
-  MasterAccountInfo,
   PortfolioItem,
   PortfolioSnapshot,
   YoutubeLiveStats,
@@ -10,15 +9,9 @@ import type {
 
 export type PortfolioContextValue = {
   snapshot: PortfolioSnapshot
-  accountInfo: MasterAccountInfo | null
   youtubeSocial: YoutubeSocial
   liveStats: YoutubeLiveStats | null
   liveVideos: YoutubeLiveVideo[]
-  loginEmail: string
-  isReady: boolean
-  fetchConfig: () => Promise<void>
-  login: (email: string, password: string) => Promise<void>
-  logout: () => Promise<void>
   getProject: (id: number) => PortfolioItem | undefined
   resolveGallery: (item: PortfolioItem) => Promise<string[]>
 }

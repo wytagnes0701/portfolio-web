@@ -1,19 +1,18 @@
 import { useState } from 'react'
 import { ChannelCard, VideoPlayer } from '../components/sections'
 import { ContactGroup, Copy, Heading, MediaCard, MediaGrid, PageWrap, SectionHeading } from '../components/ui'
-import { youtubeCollabContacts, youtuberSocialContacts } from '../data/contacts'
+import { youtuberSocialContacts } from '../data/contacts'
 import { usePortfolio } from '../data/portfolio-context'
 import { strings } from '../data/strings'
 import { videosFor, youtubeThumb, type YoutubeVideo } from '../data/youtube'
 
 export function YoutubePage() {
-  const { snapshot, accountInfo, youtubeSocial, liveStats, liveVideos } = usePortfolio()
+  const { snapshot, youtubeSocial, liveStats, liveVideos } = usePortfolio()
   const channel = snapshot.youtubeChannel
   const [playing, setPlaying] = useState<YoutubeVideo | null>(null)
   const [selectedTag, setSelectedTag] = useState<string | null>(null)
   const videos = videosFor(channel, liveVideos, selectedTag)
   const social = youtuberSocialContacts(channel, youtubeSocial)
-  const collab = youtubeCollabContacts(channel, accountInfo)
 
   return (
     <PageWrap>
@@ -51,13 +50,6 @@ export function YoutubePage() {
         title={strings.youtubeSectionSocial}
         subtitle={strings.youtubeSocialInvite}
         items={social}
-        variant="row"
-      />
-      <ContactGroup
-        className="mx-auto mt-6 max-w-2xl text-center"
-        title={strings.youtubeSectionCollab}
-        subtitle={channel.collabInvite || strings.youtubeCollabInvite}
-        items={collab}
         variant="row"
       />
 
