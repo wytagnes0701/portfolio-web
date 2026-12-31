@@ -1,0 +1,14 @@
+# Troubleshooting
+
+[Installation](INSTALLATION.md) · [Deployment](DEPLOYMENT.md)
+
+| Symptom | Check |
+| --- | --- |
+| Root shows a configuration error | Use `/demo.html` for the public tour. For live development confirm the web app values and restart Vite. |
+| Login succeeds but content fails | Verify the authorized user can read all five [database paths](DATA_MODEL.md). A failed read rejects the load. Keep access restricted. |
+| Refresh returns to login | Live pages depend on in-memory state. Sign in again. Sample deep links use `demo.html#/projects`. |
+| Blank project image | Check the stem, letter case, local file and cover map. Use `publicUrl` with the repository base path. |
+| Empty project results | Remove active chips. Year matching uses BasicInfo. |
+| Channel counts look old | Check the optional API key restrictions and quota. Stored counts are expected when enrichment fails. |
+| Pages content is stale | Check whether the last change only touched documentation. Inspect the most recent deployment job, then verify the correct Pages source. |
+| Build works locally only | Reproduce with Node 22, `npm ci` and the Pages base from [Verification](VERIFICATION.md). |
