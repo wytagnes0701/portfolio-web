@@ -2,7 +2,7 @@
 
 **Explore Android apps, interactive installations and travel videos by a Hong Kong software engineer.**
 
-This web adaptation of the Android portfolio was developed in **Cursor** with AI assistance from **Grok**.
+The Android portfolio was adapted for the web through **Vibe Coding** with **Grok** in **Cursor**.
 
 [**Open the portfolio**](https://wytagnes0701.github.io/portfolio-web/) · [Features](#features) · [Quick start](#quick-start) · [Documentation](#documentation) · [Credits](#credits)
 
