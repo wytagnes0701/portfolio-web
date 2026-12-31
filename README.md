@@ -1,53 +1,49 @@
-# <img src="docs/images/logo.png" width="44" alt=""> Agnes Wong · Portfolio
+# <img src="docs/images/logo.png" width="46" alt=""> Agnes Wong · Portfolio
 
-**A Hong Kong software engineer’s digital notebook for interactive projects, Android apps and travel stories.**
+**Explore Android apps, interactive installations and travel videos by a Hong Kong software engineer.**
 
-[**Visit the live portfolio**](https://wytagnes0701.github.io/portfolio-web/) · [Sample projects](https://wytagnes0701.github.io/portfolio-web/demo.html) · [Architecture](ARCHITECTURE.md) · [Guides](#guides)
+[**Open the portfolio**](https://wytagnes0701.github.io/portfolio-web/) · [Features](#features) · [Quick start](#quick-start) · [Documentation](#documentation) · [Credits](#credits)
 
 [![Pages checks](https://github.com/wytagnes0701/portfolio-web/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/wytagnes0701/portfolio-web/actions/workflows/pages.yml)
 ![React 19](https://img.shields.io/badge/React-19-375865)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-345a85)
 ![Vite](https://img.shields.io/badge/Vite-8-675789)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-347479)
-![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-364451)
-![Firebase](https://img.shields.io/badge/Firebase-Public%20RTDB-945d32)
+![Firebase](https://img.shields.io/badge/Firebase-RTDB-945d32)
 
-[![Notebook homepage, project filters, case study and gallery using fictional examples](docs/images/demo.gif)](https://wytagnes0701.github.io/portfolio-web/demo.html)
+[![Project browser with Android apps and interactive games](docs/images/projects.png)](https://wytagnes0701.github.io/portfolio-web/projects)
 
-The public tour uses six fictional projects and sample career entries. It runs without an account or Firebase configuration. The live site opens directly to real projects, career highlights and a travel channel. No account is required.
+## Features
 
-## Take a one-minute tour
-
-| I want to… | Try this |
+| I want to… | Where to go |
 | --- | --- |
-| Browse the notebook | [Home](https://wytagnes0701.github.io/portfolio-web/demo.html#/home) combines a profile, selected work, experience and education. |
-| Find a project | [Filter by year or type](https://wytagnes0701.github.io/portfolio-web/demo.html#/projects). Choose **2023** and press **Search**. |
-| Read a case study | Open [Harbour Walk](https://wytagnes0701.github.io/portfolio-web/demo.html#/project/0) and switch between the cover and gallery. |
-| Explore the creator side | [Weekend Notes](https://wytagnes0701.github.io/portfolio-web/demo.html#/youtube) shows the channel layout. The live site adds videos and contact links. |
-
-## Design and engineering
-
-A Japanese stationery theme ties together paper textures, washi tape and Polaroid portraits. The same React components serve the sample and live routes. The live client reads a reviewed public snapshot from Firebase. The Android app keeps its private access controls.
-
-![The notebook at desktop, tablet and phone widths](docs/images/responsive.png)
+| Find a project | [Projects](https://wytagnes0701.github.io/portfolio-web/projects) filters work by year and project type. |
+| See how an app was built | [AURALBOOK](https://wytagnes0701.github.io/portfolio-web/project/2) shows responsibilities, technologies and a screenshot gallery. |
+| Review career highlights | [Working experience](https://wytagnes0701.github.io/portfolio-web/experience) groups roles by industry. [Education](https://wytagnes0701.github.io/portfolio-web/education) lists qualifications. |
+| Plan a trip | [YouTube](https://wytagnes0701.github.io/portfolio-web/youtube) groups Japan travel videos by topic. |
+| Get in touch | [Contact](https://wytagnes0701.github.io/portfolio-web/contact) separates software enquiries from creator collaborations. |
 
 ## Quick start
 
-Use Node.js 22 and npm. The sample needs no environment file.
+**Visitors** can [open the notebook](https://wytagnes0701.github.io/portfolio-web/) on a phone or desktop without an account. On a phone, tap **Menu** to jump to a section.
+
+**Developers** need Node.js 22, npm and a development Realtime Database. See [Installation](docs/INSTALLATION.md) for the two public data paths and an isolated test option.
 
 ```sh
 git clone https://github.com/wytagnes0701/portfolio-web.git
 cd portfolio-web
 npm ci
+cp .env.example .env.local
+# Set VITE_FIREBASE_DATABASE_URL in .env.local before starting Vite.
 npm run dev
 ```
 
-Open `/demo.html` on the URL Vite prints. For live development, follow [Installation](docs/INSTALLATION.md).
+## Documentation
 
-## Guides
+- [User guide](docs/USER_GUIDE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Privacy](PRIVACY.md)
+- [Architecture diagram](ARCHITECTURE.md#application-architecture-diagram) · [Data model](docs/DATA_MODEL.md) · [Design system](docs/DESIGN_SYSTEM.md)
+- [Development](DEVELOPMENT.md) · [Verification](docs/VERIFICATION.md) · [Deployment and publication](docs/DEPLOYMENT.md)
+- [Changes](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-- **Visitors** · [User guide](docs/USER_GUIDE.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Background](docs/BACKGROUND.md)
-- **Developers** · [Architecture](ARCHITECTURE.md) · [Data model](docs/DATA_MODEL.md) · [Development](DEVELOPMENT.md)
-- **Maintainers** · [Deployment](docs/DEPLOYMENT.md) · [Verification](docs/VERIFICATION.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
-- **Project** · [Changes](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
-- **Policies** · [Privacy](PRIVACY.md) · [Report a vulnerability](SECURITY.md) · [Credits and rights](THIRD_PARTY_NOTICES.md)
+## Credits
+
+Created by [Agnes Wong](https://github.com/wytagnes0701). The site adapts the Android portfolio into a stationery-inspired notebook. Read the [background](docs/BACKGROUND.md) and [third-party notices](THIRD_PARTY_NOTICES.md).

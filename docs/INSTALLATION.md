@@ -1,14 +1,18 @@
 # Local installation
 
-[Overview](../README.md) · [Verification](VERIFICATION.md)
+[Overview](../README.md) · [Verification](VERIFICATION.md) · [Troubleshooting](TROUBLESHOOTING.md)
 
-Use Node.js 22 and npm from the repository root. Run `npm ci` followed by `npm run dev`. Open the printed origin with `/demo.html` appended. The six illustrated examples work without cloud credentials. The root page requires configuration.
+## Run the site
 
-## Live development
+Use Node.js 22 and npm. From the repository root, run `npm ci` and copy `.env.example` to `.env.local`.
 
-1. Copy `.env.example` to `.env.local`. Set `VITE_FIREBASE_DATABASE_URL` to the HTTPS root URL of an isolated development database.
-2. Put the [fictional fixture](DATA_MODEL.md) under `/publicPortfolio` and permit anonymous reads of that child alone. Keep client writes disabled.
-3. Restart Vite and open the root. The optional `VITE_YOUTUBE_API_KEY` enables channel statistics. Restrict it by API and referrer. Browser variables are public.
-4. For [verification](VERIFICATION.md), install Google Chrome. The smoke test uses Playwright with the installed Chrome binary.
+1. Set `VITE_FIREBASE_DATABASE_URL` to the HTTPS root of an isolated development Realtime Database.
+2. Load the [development fixture](DATA_MODEL.md#development-fixture) under `/publicPortfolio`. Add optional, non-personal [contact fields](DATA_MODEL.md#public-contacts) under `/publicContacts`.
+3. Permit anonymous reads only on those two children. Deny visitor writes.
+4. Run `npm run dev` and open the URL Vite prints. Restart Vite after changing the environment file.
 
-The browser needs no sign-in, Firebase SDK or administrative credentials. The scheduled production publisher runs separately.
+The optional `VITE_YOUTUBE_API_KEY` enables live channel statistics. Restrict it by API and referrer. Every browser environment value can be inspected by visitors.
+
+## Verify without a database
+
+Install Google Chrome and follow [Verification](VERIFICATION.md). The automated browser test intercepts database requests with isolated test records. It needs no Google account, credentials or production data.

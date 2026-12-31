@@ -2,12 +2,8 @@
 
 [Overview](../README.md) · [Design system](DESIGN_SYSTEM.md)
 
-Agnes Wong’s web portfolio brings software projects and travel content together. The separate Android client provided a reference for content ordering, skill icons and media names. The web layout uses a desktop notebook, section navigation and responsive case studies.
+Agnes Wong’s portfolio brings together Android applications, interactive installations, 3D work and Japan travel videos. The Android client provided the original project order, skill icons and media names. The website adds desktop navigation, a mobile menu and shareable case study URLs.
 
-The early implementation plan covered scaffolding, shared data, visual experiments and verification. Current behavior lives in the [user guide](USER_GUIDE.md). Proposed changes live in the [roadmap](../ROADMAP.md).
+The homepage shows selected work. The project browser exposes the complete published collection. Career tabs group related roles so visitors can review a particular industry without reading the full timeline.
 
-The public tour uses existing public profile copy and branding with six illustrated fictional projects and sample career data. Its screenshots show the actual React pages. No live account or database export was used to capture them.
-
-## Repository artwork
-
-The [1280 × 640 sharing image](images/social-preview.png) pairs the notebook with the sample gallery. Keep the project names and images fictional when updating it.
+The [sharing image](images/social-preview.png) shows the live project browser at 1280 × 640. When refreshing documentation, use published pages and keep contact details out of screenshots.

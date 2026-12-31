@@ -2,50 +2,43 @@
 
 [Overview](README.md) · [Data contract](docs/DATA_MODEL.md) · [Deployment](docs/DEPLOYMENT.md)
 
-## Two entry points
-
-```mermaid
-flowchart TD
-  A["index.html"] --> B["BrowserRouter under Vite base"]
-  B --> E["PortfolioProvider reads publicPortfolio"]
-  E --> F["PortfolioLayout"]
-  F --> G["Shared portfolio routes"]
-  H["demo.html"] --> I["HashRouter and sample context"]
-  I --> G
-  G --> J["Pages, sections and UI primitives"]
-  G --> K["ScrollOnRouteChange"]
-```
-
-[App](src/App.tsx) renders [PortfolioProvider](src/data/PortfolioContext.tsx) on every direct visit. A single anonymous REST request supplies all sections. The browser sends no credentials to the database. The provider mounts routes after parsing the response, including on deep links.
-
-The [sample entry](src/demo.tsx) supplies its own in-memory context. It never mounts the live provider. Its fragment routes survive static hosting without a server rewrite. Both entries render [the same pages](src/portfolioRoutes.tsx). The scroll helper watches location changes alongside the routes.
-
-## Live data flow
+## Application architecture diagram
 
 ```mermaid
 flowchart LR
-  Android["Separate Android app"] --> DB[(Realtime Database)]
-  DB --> Review["Private scheduled sync filters approved records"] --> Public["publicPortfolio"] --> Parser["Parse and order records"]
+  Source["Private portfolio records"] --> Sync["Scheduled field selection"]
+  Sync --> Portfolio[("publicPortfolio")]
+  Editor["Approved contact directory"] --> Contacts[("publicContacts")]
+  Portfolio --> Parser["Parse projects, career and channel"]
+  Contacts --> Validate["Validate email, phone and web links"]
   Parser --> State["React context"]
-  Local["Local cover map"] --> State
-  API["Optional YouTube API"] --> Merge["Merge by video ID"]
-  State --> Merge
-  Merge --> UI["Channel and latest videos"]
-  State --> Pages["Projects, timeline and contact"]
+  Validate --> State
+  Media["Local cover map"] --> Parser
+  API["Optional YouTube API"] --> State
+  State --> Pages["Home, projects, career, channel and contact"]
 ```
 
-Each read times out after 15 seconds. A first failure offers retry and the sample. A later failure keeps the last loaded view with a warning. Visible tabs refresh every five minutes and when returning to the tab. YouTube enrichment runs independently. See [publication](docs/DEPLOYMENT.md) for the 15-minute sync schedule.
+[App](src/App.tsx) uses BrowserRouter under the Vite base. [PortfolioProvider](src/data/PortfolioContext.tsx) starts two independent anonymous REST reads. The main snapshot enables the [routes](src/portfolioRoutes.tsx). Contact loading and YouTube enrichment can finish later. The browser sends no database credentials.
+
+## Loading and refresh
+
+| Request | Behaviour on failure |
+| --- | --- |
+| Portfolio, 15 seconds | Offer retry on first load. Keep the last view and show a warning if a later refresh fails. |
+| Contacts, 10 seconds | Clear the directory. GitHub and the channel link remain available from other public data. |
+| YouTube enrichment | Use published video metadata and counts. |
+
+Visible pages refresh Firebase data every five minutes and when the tab becomes visible. The [15-minute publisher](docs/DEPLOYMENT.md#publish-content-independently-of-pages) updates the portfolio only. The contact directory has its own review process.
 
 ## Route map
 
-| Route | Responsibility |
+| Route | Purpose |
 | --- | --- |
-| `/` and `/login` | Homepage and legacy redirect |
-| `/home` | Sections for about, work, experience, education, videos and contact |
-| `/projects` | Year and type filters |
-| `/project/:itemId` and `/gallery/:itemId` | Lookup by numeric ID, media and enlargement |
-| `/experience` and `/education` | Career tabs and study timeline |
-| `/youtube` | Channel, tag selection and player |
-| `/more`, `/about` and `/contact` | Secondary navigation and profile |
+| `/`, `/home` | Notebook, selected work and section links |
+| `/projects` | Filter by year and type |
+| `/project/:itemId`, `/gallery/:itemId` | Numeric project ID, media and enlargement |
+| `/experience`, `/education` | Industry tabs and qualifications |
+| `/youtube` | Travel tags, player and collaboration links |
+| `/more`, `/about`, `/contact` | Navigation, profile and contacts |
 
-Unknown live routes return home. Unknown sample routes return to sample home. See [UI composition](docs/DESIGN_SYSTEM.md).
+GitHub Pages serves a copy of the application shell as `404.html` for deep links. Unknown routes return to the homepage. See the [design system](docs/DESIGN_SYSTEM.md).

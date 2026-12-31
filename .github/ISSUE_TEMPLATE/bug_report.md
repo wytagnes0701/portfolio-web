@@ -3,7 +3,7 @@ name: Bug report
 about: Report a reproducible display or navigation problem
 ---
 
-## Steps using sample data
+## Steps to reproduce
 
 ## Expected and actual result
 

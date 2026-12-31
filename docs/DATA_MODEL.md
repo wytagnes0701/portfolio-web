@@ -4,7 +4,7 @@
 
 ## Shared records
 
-The web app reads one document at `/publicPortfolio.json`. The table lists its children. Coordinate changes with the Android client before renaming fields. Preserve numeric IDs and ordering. Adding optional fields is safer than reusing existing IDs.
+The main portfolio comes from `/publicPortfolio.json`. The table lists its children. Coordinate changes with the Android client before renaming fields. Preserve numeric IDs and ordering. Adding optional fields is safer than reusing existing IDs.
 
 | Path | Fields and conversion |
 | --- | --- |
@@ -15,13 +15,24 @@ The web app reads one document at `/publicPortfolio.json`. The table lists its c
 
 The [scheduled publisher](DEPLOYMENT.md#publish-content-independently-of-pages) excludes Contact, collaboration fields and external project links. New records require explicit opt-in. Keep exam results private. Never add private descendants to the public node.
 
-## Fictional development fixture
+## Public contacts
+
+The browser fetches `/publicContacts.json` independently. The [contact parser](../src/data/contacts.ts) accepts the following optional fields. Missing or invalid links are omitted.
+
+| Group | Keys |
+| --- | --- |
+| Developer | `Email`, `WhatsApp`, `LinkedIn`, `Web` |
+| Creator | `CollabEmail`, `ChannelUrl`, `InstagramHandle`, `InstagramUrl`, `FacebookHandle`, `FacebookUrl` |
+
+Use an international number with country code and HTTPS links. GitHub and the YouTube handle provide fallback links. In development, use reserved addresses such as `hello@example.org`. See [contact publication](DEPLOYMENT.md#publish-contact-details).
+
+## Development fixture
 
 ```json
 {
   "Portfolio": [{
-    "ID": 0, "Title": "Sample walk", "BasicInfo": "Date: 2023",
-    "Description": ["A sample map"], "TypeID": 1,
+    "ID": 0, "Title": "Test record", "BasicInfo": "Date: 2023",
+    "Description": ["Test description"], "TypeID": 1,
     "TagIndex": [1, 5], "Cover": "portfolio_1_cover",
     "ImgURL": ["portfolio_1_1"], "VidURL": []
   }],
@@ -35,4 +46,4 @@ Use only in an isolated development database. Resource stems resolve through the
 
 ## Channel enrichment
 
-The public handle supplies the channel link. The [YouTube adapter](../src/data/youtube.ts) optionally overlays counts and up to 50 recent uploads, filtering out durations at or below three minutes. Matching video IDs retain tags. New uploads appear in the unfiltered list. Missing keys, request errors and hidden subscriber counts fall back to database values where available.
+The public handle supplies a fallback channel link. The [YouTube adapter](../src/data/youtube.ts) optionally overlays counts and up to 50 recent uploads, filtering out durations at or below three minutes. Matching video IDs retain tags. New uploads appear in the unfiltered list. Missing keys, request errors and hidden subscriber counts fall back to database values where available.

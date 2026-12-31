@@ -16,13 +16,13 @@ The existing workflow runs `npm run build`. Its [postbuild check](../scripts/che
 
 Use GitHub Actions as the Pages source. Set `VITE_FIREBASE_DATABASE_URL` and optionally `VITE_YOUTUBE_API_KEY` in repository Actions secrets. See [Installation](INSTALLATION.md). Restrict the optional YouTube browser key to approved referrers. Pull requests build without production configuration.
 
-The build sets `VITE_BASE_PATH=/portfolio-web`. Vite normalizes the trailing slash. Use `publicUrl` for local media. The workflow copies `index.html` to `404.html` for direct live routes. GitHub Pages can return HTTP 404 with the SPA shell for those paths. The [sample](https://wytagnes0701.github.io/portfolio-web/demo.html) uses hash routes.
+The build sets `VITE_BASE_PATH=/portfolio-web`. Vite normalizes the trailing slash. Use `publicUrl` for local media. The workflow copies `index.html` to `404.html` for direct live routes. GitHub Pages can return HTTP 404 with the SPA shell for those paths.
 
 Documentation-only changes skip packaging and deployment. Changes to `public/`, workflows, application code or mixed paths require the full build. Manual runs force the full path. Use a manual run on main after changing configuration.
 
 ## Release check
 
-Check the **deploy** job and open both entry points. Confirm the sample loads six cards and the live site opens directly. Compare the deployed revision with the most recent application change. If a release fails, revert the offending change in a new commit and check the replacement deployment. Never roll back to a build that contains retired credentials.
+Check the **deploy** job and run the [release checks](VERIFICATION.md#release-checks). Compare the deployed revision with the most recent application change. If a release fails, revert the offending change in a new commit and check the replacement deployment. Never roll back to a build that contains retired credentials.
 
 ## Publish content independently of Pages
 
@@ -31,10 +31,16 @@ A scheduled GitHub Actions job in the private repository checks the approved sou
 - Existing approved IDs continue to sync. Use stable IDs and review edits before saving them.
 - For a new project, set `Public` to the JSON boolean `true` after checking text and media. Omitted and string flags do not opt new records in.
 - Set `Public` to `false` or `Private` to `true` to withdraw a record. Deleting it also removes it on the next successful sync.
-- Contact details and collaboration fields stay outside this flow. Keep personal data out of public descriptions.
+- Contact details and collaboration fields stay outside the scheduled sync. Keep personal data out of public descriptions.
 
 Maintainers can use **Sync public portfolio → Run workflow** on the private default branch for immediate publication. **Unchanged** means no write was needed. **Updated and verified** confirms a replacement and read-back. On failure, inspect the job and correct the source or permissions. Check the previous public data until a sync succeeds. For urgent withdrawal, disable the job and revoke public reads at the database child.
 
 The production rules are managed separately from this repository. The original manual publisher and rule generator are legacy development tools. Do not use them against production.
 
 Reload the live page to see the published result. Returning to a tab or waiting five minutes while visible also refreshes the snapshot. New image files still require a Pages deployment.
+
+## Publish contact details
+
+An authorized maintainer edits only the approved [directory fields](DATA_MODEL.md#public-contacts) under `/publicContacts` in the Firebase console. Every value in that node is public. Review the full directory before saving. Do not put drafts, credentials or unrelated fields there.
+
+The scheduled portfolio job does not copy changes from private contacts. To withdraw a link, remove its public field and refresh the site. To withdraw the entire directory, remove the public data and its read rule. Check the original Contact path remains private. Previously downloaded copies can persist.

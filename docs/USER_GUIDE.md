@@ -1,35 +1,43 @@
 # Explore the portfolio
 
-[Overview](../README.md) · [Start the sample](https://wytagnes0701.github.io/portfolio-web/demo.html)
+[Overview](../README.md) · [Open the site](https://wytagnes0701.github.io/portfolio-web/) · [Troubleshooting](TROUBLESHOOTING.md)
 
-## Notebook
+[Find a project](#find-a-project) · [Gallery](#gallery) · [Career](#career) · [Travel videos](#travel-videos) · [Contact](#contact)
 
-Use the section links for About, Portfolio, Working Experience, Education, YouTube and Contact. On small screens open **Menu** first. The name in the header returns to the notebook. The sample banner opens the live portfolio.
+![Homepage with links to work, experience, education and the channel](images/overview.png)
 
-![Sample homepage with notebook and navigation](images/overview.png)
+## Find a project
 
-## Find a case study
+1. Choose **See selected work**, then **View all projects**. On a phone, **Menu → Portfolio** takes you to the selected work section.
+2. Open **Filter**, choose a year or a project type, then press **Search**. Selecting both requires both to match.
+3. Select a card to open the project. Remove a filter chip to widen the results, or open **Filter → Reset** to clear both.
 
-Open [Projects](https://wytagnes0701.github.io/portfolio-web/demo.html#/projects), choose **Filter**, select **2023** and press **Search**. Harbour Walk and Night Ferry remain. Remove the year chip or use **Reset** to restore all six. Combining a year and type can produce an empty list.
+![Project browser on desktop](images/projects.png)
 
-![Six sample projects](images/projects.png)
+## Gallery
 
-Select **Harbour Walk**. Still projects rotate images every two seconds and support swiping. The information icon reveals skills. **Gallery** opens thumbnails. Select one to enlarge it. **Back** returns to the project list.
+Open [AURALBOOK](https://wytagnes0701.github.io/portfolio-web/project/2). Use **Info** to look up the skill icons. Swipe between available images or choose **Gallery** to see all thumbnails. Select one to enlarge it, then close the dialog to return.
 
-![Sample project with illustrated cover and description](images/project-detail.png)
+![AURALBOOK project detail with Android and Java icons](images/project-detail.png)
 
-![Gallery thumbnails](images/gallery.png)
+![AURALBOOK cover and gallery screenshot](images/gallery.png)
 
-Live video projects put the first player beside the text on wide screens. Additional players stack below it. On phones the description follows the first player.
+Video projects show an embedded player. On a phone, the description follows the first player.
 
-## Channel and contact
+## Career
 
-On Home the tags are labels. On the channel page select a price tag to filter videos, then select it again to clear. The sample deliberately has an empty video library and no private contact records.
+Choose a tab in [Working Experience](https://wytagnes0701.github.io/portfolio-web/experience) to switch between industries. A role can include several job titles and date ranges. [Education](https://wytagnes0701.github.io/portfolio-web/education) shows the most recent qualification first.
 
-![Sample travel channel with display labels and selectable tags](images/youtube.png)
+![Career tabs with the fintech role selected](images/experience.png)
 
-On the live site, **更多** opens the video list. **前往頻道** opens the external channel when configured. Developer and creator contacts are separate. Use GitHub for development projects and YouTube for travel content.
+## Travel videos
 
-## Live access
+Choose **更多** from the homepage. On the channel page, select a topic tag to filter videos. Select the same tag again to clear it. Choose a video to play it, or **前往頻道** to visit YouTube.
 
-[Open the homepage](https://wytagnes0701.github.io/portfolio-web/) directly. Refreshing a project restores that project. If loading fails, choose **Try again** or browse the sample. See [Troubleshooting](TROUBLESHOOTING.md).
+![Travel channel profile and topic filters](images/youtube.png)
+
+## Contact
+
+Open [Contact](https://wytagnes0701.github.io/portfolio-web/contact) or choose **Contact** from the homepage navigation. **Developer** offers email, WhatsApp, LinkedIn, Web CV and GitHub. **YouTuber** lists channel links and the collaboration email. The channel page also includes **商業合作**.
+
+Email opens your configured mail app. WhatsApp opens a conversation link. You choose whether to send a message.

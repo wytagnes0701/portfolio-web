@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [CSS tokens](../src/index.css) · [Primitives](../src/components/ui.tsx) · [Sections](../src/components/sections.tsx)
 
-![Same notebook across three viewport widths](images/responsive.png)
+<img src="images/mobile.png" width="270" alt="Mobile project cards and Menu button">
 
 ## Palette
 
@@ -20,7 +20,7 @@ Caveat gives small handwritten accents, Zen Kaku Gothic New sets headings and No
 
 ## Composition
 
-![Notebook actions, media cards, cover pager and travel tags from the sample](images/design-system.png)
+![Notebook navigation and section actions](images/overview.png)
 
 - **Notebook** groups the greeting, calls to action and StatRow. **Polaroid** frames the profile image.
 - **Card**, **Pill**, **Badge**, **Field** and **Select** provide consistent surfaces and controls. Keep visible labels and keyboard focus.

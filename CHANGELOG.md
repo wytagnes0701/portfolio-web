@@ -2,16 +2,22 @@
 
 [Overview](README.md) · [Roadmap](ROADMAP.md)
 
+## Public contact directory · 2026-12-31
+
+- Restore developer and creator links from a separately reviewed directory.
+- Retire the secondary project collection. Old entry links return to the live homepage.
+- Replace the documentation tour with live project, career and channel screenshots.
+
 ## Public portfolio · 2026-12-31
 
-- Open the homepage without an account. Preserve old links, project galleries and the separate sample.
+- Open the homepage without an account. Preserve old links, and project galleries.
 - Publish reviewed fields to a read-only Firebase child and refresh visible pages every five minutes.
 - Test permission boundaries, retry and navigation before Pages deployment.
 
 ## Previous changes
 
 - Replaced the shared passcode shortcut with individual Firebase sign-in and sign-out after failed initial reads.
-- Added an isolated sample entry, fictional projects, responsive screenshots and a guided tour.
+- Added responsive screenshots and a guided tour.
 - Organized setup, data contracts, privacy and deployment documentation. Added lightweight documentation checks.
 
 ## 1.1.0 baseline

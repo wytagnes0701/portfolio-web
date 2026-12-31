@@ -3,5 +3,5 @@
 ## Verification
 
 - [ ] Checked affected routes or documentation links
-- [ ] Used sample data for any screenshots
+- [ ] Excluded personal contact details from screenshots
 - [ ] Reviewed shared data compatibility and privacy
