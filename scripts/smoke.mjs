@@ -30,7 +30,7 @@ try {
         headers: { 'access-control-allow-origin': '*' },
         json: unavailable ? null : url.pathname === '/publicContacts.json' ? {
           Email: 'hello@example.org', WhatsApp: '+1 2025550123', CollabEmail: 'video@example.org',
-          LinkedIn: 'https://www.linkedin.com/in/example', Web: 'https://example.org/cv',
+          LinkedIn: 'https://www.linkedin.com/in/long-profile-name-for-mobile-wrapping', Web: 'https://example.org/cv',
           InstagramUrl: 'https://www.instagram.com/example/', InstagramHandle: '@example',
           FacebookUrl: 'https://www.facebook.com/example/', FacebookHandle: 'example',
         } : {
@@ -61,6 +61,8 @@ try {
     for (const label of ['WhatsApp', 'Web CV', 'LinkedIn', 'GitHub', 'Instagram', 'Facebook']) {
       assert.ok(await page.getByRole('link', { name: new RegExp(label, 'i') }).count(), label)
     }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      'Contact links must fit the viewport')
     assert.equal(await page.locator('input[type=password]').count(), 0)
     assert.doesNotMatch(await page.locator('body').innerText(), /\b(log(in|out)|sign in)\b/i)
   }
@@ -70,8 +72,11 @@ try {
   await page.setViewportSize({ width: 1360, height: 850 })
   await page.reload({ waitUntil: 'domcontentloaded' })
   await page.getByText(title, { exact: true }).first().waitFor()
-  await visit('contact')
-  await checkContacts()
+  for (const width of [320, 390, 820, 1360]) {
+    await page.setViewportSize({ width, height: 844 })
+    await visit('contact')
+    await checkContacts()
+  }
   await visit('youtube')
   await page.locator('a[href^="mailto:"]').first().waitFor()
   assert.equal(await page.locator('a[href^="https://wa.me/"]').count(), 1)

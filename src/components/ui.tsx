@@ -371,7 +371,7 @@ export function SettingsRow({ icon, label, value, href, onClick }: ContactItem) 
       {value ? (
         <span className="min-w-0 flex-1">
           <Copy as="span" variant="caption" className="block">{label}</Copy>
-          <span className="block truncate text-ink">{value}</span>
+          <span className="block [overflow-wrap:anywhere] text-ink">{value}</span>
         </span>
       ) : (
         <span className="text-ink">{label}</span>
@@ -439,7 +439,7 @@ export function ContactGroup({
   className?: string
 }) {
   return (
-    <Card pad="md" className={className}>
+    <Card pad="md" className={cx('min-w-0', className)}>
       <Heading as="h3" size="card" className="text-center">{title}</Heading>
       {kicker ? <p className="mt-1 text-center font-heading text-lg">{kicker}</p> : null}
       {subtitle ? <Copy className="mt-2 text-center">{subtitle}</Copy> : null}
