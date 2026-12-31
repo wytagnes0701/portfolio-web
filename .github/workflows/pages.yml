@@ -8,15 +8,27 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
+  documentation:
+    runs-on: ubuntu-24.04
+    outputs:
+      full: ${{ steps.check.outputs.full }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: check
+        name: Validate guides and classify changed paths
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: python3 scripts/check_docs.py
+
   build:
+    needs: documentation
+    if: needs.documentation.outputs.full == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -31,15 +43,13 @@ jobs:
       - name: Build
         env:
           VITE_BASE_PATH: /portfolio-web
-          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_DATABASE_URL: ${{ secrets.VITE_FIREBASE_DATABASE_URL }}
-          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
-          VITE_AES_KEY: ${{ secrets.VITE_AES_KEY }}
-          VITE_YOUTUBE_API_KEY: ${{ secrets.VITE_YOUTUBE_API_KEY }}
+          VITE_FIREBASE_API_KEY: ${{ github.event_name != 'pull_request' && secrets.VITE_FIREBASE_API_KEY || '' }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ github.event_name != 'pull_request' && secrets.VITE_FIREBASE_AUTH_DOMAIN || '' }}
+          VITE_FIREBASE_DATABASE_URL: ${{ github.event_name != 'pull_request' && secrets.VITE_FIREBASE_DATABASE_URL || '' }}
+          VITE_FIREBASE_PROJECT_ID: ${{ github.event_name != 'pull_request' && secrets.VITE_FIREBASE_PROJECT_ID || '' }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ github.event_name != 'pull_request' && secrets.VITE_FIREBASE_MESSAGING_SENDER_ID || '' }}
+          VITE_FIREBASE_APP_ID: ${{ github.event_name != 'pull_request' && secrets.VITE_FIREBASE_APP_ID || '' }}
+          VITE_YOUTUBE_API_KEY: ${{ github.event_name != 'pull_request' && secrets.VITE_YOUTUBE_API_KEY || '' }}
         run: npm run build
       - name: SPA fallback for GitHub Pages
         run: cp dist/index.html dist/404.html
@@ -48,16 +58,21 @@ jobs:
           name: site
           path: dist
       - uses: actions/upload-pages-artifact@v5
-        if: github.event_name != 'pull_request'
-        continue-on-error: true
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: dist
 
   deploy:
     needs: build
-    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    continue-on-error: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
