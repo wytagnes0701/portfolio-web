@@ -25,7 +25,7 @@ export function SiteHeader() {
           onClick={() => navigate('/home')}
           className="flex shrink-0 items-center gap-2.5"
         >
-          <img src={publicUrl('/images/about_me.jpg')} alt="" className="h-8 w-8 rounded-full object-cover" />
+          <img src={publicUrl('/favicon.svg')} alt="" className="h-8 w-8" />
           <span className="heading-brand">{strings.brandName}</span>
         </button>
         <nav className="hidden items-center gap-x-5 lg:flex">
