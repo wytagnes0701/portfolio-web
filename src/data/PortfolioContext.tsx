@@ -21,18 +21,37 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    const controller = new AbortController()
-    const timer = window.setTimeout(() => controller.abort(), 15000)
+    let pending: AbortController | null = null
     let active = true
-    readPublicPortfolio(controller.signal).then(data => {
-      if (active) setSnapshot(data)
-    }).catch(() => {
-      if (active) setFailed(true)
-    }).finally(() => window.clearTimeout(timer))
+    async function refresh() {
+      if (pending) return
+      const controller = new AbortController()
+      pending = controller
+      const timer = window.setTimeout(() => controller.abort(), 15000)
+      try {
+        const data = await readPublicPortfolio(controller.signal)
+        if (active) {
+          setSnapshot(previous => JSON.stringify(previous) === JSON.stringify(data) ? previous : data)
+          setFailed(false)
+        }
+      } catch {
+        if (active) setFailed(true)
+      } finally {
+        window.clearTimeout(timer)
+        pending = null
+      }
+    }
+    const refreshVisible = () => {
+      if (!document.hidden) void refresh()
+    }
+    void refresh()
+    const interval = window.setInterval(refreshVisible, 300000)
+    document.addEventListener('visibilitychange', refreshVisible)
     return () => {
       active = false
-      controller.abort()
-      window.clearTimeout(timer)
+      pending?.abort()
+      window.clearInterval(interval)
+      document.removeEventListener('visibilitychange', refreshVisible)
     }
   }, [attempt])
 
@@ -71,6 +90,12 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       getProject: id => snapshot.portfolios.find(item => item.id === id),
       async resolveGallery(item) { return item.cover ? [item.cover, ...item.imgURL] : item.imgURL },
     }}>
+      {failed && (
+        <div role="status" className="bg-paper p-3 text-center">
+          Showing the last loaded portfolio.{' '}
+          <button className="underline" onClick={() => setAttempt(n => n + 1)}>Retry update</button>
+        </div>
+      )}
       {children}
     </PortfolioContext.Provider>
   )

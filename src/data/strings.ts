@@ -95,7 +95,5 @@ Away from the keyboard, I plan trips to Japan and share travel guides on YouTube
   polaroidCaption: 'Agnes',
 } as const
 
-export const EMAIL_PATTERN = /^[\w.-]+@([\w-]+\.)+[A-Z]{2,8}$/i
-export const VALID_PASSWORD_LENGTH = 8
 export const YEAR_FILTERS = ['2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023']
 export const EXPERIENCE_TABS = ['fintech', 'music education', 'event', 'media'] as const
