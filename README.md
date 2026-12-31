@@ -38,7 +38,7 @@ npm run preview  # serve the production build
 npm run lint     # oxlint
 ```
 
-`.env.local` is gitignored. Do not commit API keys or the AES key. If you set `VITE_YOUTUBE_API_KEY`, restrict that key to HTTP referrers for `localhost` and the production host.
+`.env.local` is gitignored. Do not commit API keys or passwords. If you set `VITE_YOUTUBE_API_KEY`, restrict that key to HTTP referrers for `localhost` and the production host.
 
 ---
 
@@ -46,25 +46,7 @@ npm run lint     # oxlint
 
 GitHub Actions **does not host an interactive `npm run dev` server**. It builds the static site. A live URL needs **GitHub Pages**.
 
-Intended URL: https://wytagnes0701.github.io/portfolio-web/
-
-This repo is **private**. Free GitHub accounts cannot use Pages on private repos, so deploy will stay unavailable until you either:
-
-- **Settings → General → Danger Zone → Change repository visibility → Public**, then re-run the workflow, or
-- upgrade to GitHub Pro.
-
-### Try the build on GitHub (works on a private repo)
-
-1. Open **Actions → Build and deploy Pages** (https://github.com/wytagnes0701/portfolio-web/actions).
-2. Open the latest run. When **build** is green, download the **site** artifact (zip of `dist`) and unzip, then `npx vite preview` is not needed — you can also run locally with `npm run preview` after `npm run build`.
-3. Optional: **Run workflow** (workflow_dispatch) to rebuild without a new commit.
-
-### After Pages is enabled (public repo or Pro)
-
-1. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Re-run the workflow. Open the Pages URL from the deploy job.
-3. Firebase Console → **Authentication → Settings → Authorized domains** → add `wytagnes0701.github.io`.
-4. Restrict `VITE_YOUTUBE_API_KEY` HTTP referrers to include `https://wytagnes0701.github.io/*`.
+[Live site](https://wytagnes0701.github.io/portfolio-web/) requires an authorized Firebase account.
 
 Workflow: [`.github/workflows/pages.yml`](.github/workflows/pages.yml). Build-time `VITE_*` values come from **Settings → Secrets and variables → Actions**. `VITE_*` is baked into the public JS bundle (same as a local production build).
 
@@ -76,16 +58,14 @@ SPA routes (`/home`, `/youtube`, …) work on Pages because the workflow copies 
 
 ## Firebase
 
-Create a **Web** app in Firebase Console for project `agnes-profile` and put the config in `.env.local`:
+Register your own Firebase web app for development.
 
 - `VITE_FIREBASE_API_KEY`
 - `VITE_FIREBASE_AUTH_DOMAIN`
-- `VITE_FIREBASE_DATABASE_URL` — `https://agnes-profile-default-rtdb.firebaseio.com`
 - `VITE_FIREBASE_PROJECT_ID`
 - `VITE_FIREBASE_STORAGE_BUCKET` — unused (covers are local files; kept only if you still have it in `.env.local`)
 - `VITE_FIREBASE_MESSAGING_SENDER_ID`
 - `VITE_FIREBASE_APP_ID` — Web app id, not the Android id
-- `VITE_AES_KEY` — same value as the Android AES key
 - `VITE_YOUTUBE_API_KEY` — optional YouTube Data API key (HTTP-referrer restricted). Blank skips live overlay
 
 Also add `localhost` and, for GitHub Pages, `wytagnes0701.github.io` under **Authentication → Settings → Authorized domains**.
@@ -95,14 +75,13 @@ Also add `localhost` and, for GitHub Pages, `wytagnes0701.github.io` under **Aut
 | Source | Keys / paths | Used for |
 | --- | --- | --- |
 | Auth | email / password | Login gate |
-| Remote Config | `master_login`, `youtube_social` | Master fill (AES-CBC, zero IV, UTF-8 key) + YouTube / Instagram / Facebook URLs and handles |
+| Remote Config | `youtube_social` | Channel links |
 | Realtime Database | `WorkingExperience`, `Education`, `Portfolio`, `YoutubeChannel`, `Contact` | Experience, studies, projects, channel copy, developer contact |
 | Local files | `public/images/portfolio/` | Project covers and gallery (same originals as the Android `drawable-nodpi` set). RTDB `Cover` / `ImgURL` are resource names such as `portfolio_39_cover` |
 | YouTube Data API | `VITE_YOUTUBE_API_KEY` | Live subscriber / video / view counts and long-form uploads (Shorts dropped). Blank or failed request uses RTDB fallbacks |
 
 Firebase Console string fields are single-line. Typed `\n` (or JSON `"line1\nline2"`) is decoded into line breaks.
 
-Stop using Remote Config `master_account_info`; developer contact is RTDB `Contact`.
 
 ---
 
@@ -112,7 +91,6 @@ Stop using Remote Config `master_account_info`; developer contact is RTDB `Conta
 
 - Splash (`/`) signs out, fetches Remote Config, then goes to login.
 - Login (`/login`) is email + password (8+ characters). No biometrics.
-- **Master** opens a passcode dialog. A valid code fills the stored master credentials and signs in. Login always fetches config first so a refresh on `/login` still works.
 - Logged-in pages sit behind `ProtectedLayout`. Missing session redirects to `/login`.
 - Footer shows the signed-in email and a logout confirm dialog.
 
@@ -204,7 +182,7 @@ Price-tag and pillar styles live in `src/index.css` (`.tag-price`, `.tag-pillar`
 
 **Blocks** (`src/components/sections.tsx`): `Notebook`, `AboutCard`, `ExperiencePanel`, `EducationList`, `ChannelCard`, `VideoPlayer`.
 
-Dialogs (`TechoDialog`, `PassCodeDialog`, `LoadingOverlay`) reuse `Overlay` + `Card`.
+Dialogs (`TechoDialog`, `LoadingOverlay`) reuse `Overlay` + `Card`.
 
 ---
 
@@ -257,7 +235,6 @@ Product and UI decisions since the site was scaffolded:
 6. **Experience order** — descending by month/year, including multiple roles at one company.
 7. **YouTube from Firebase** — `YoutubeChannel` + `youtube_social` + live long-form overlay; `/youtube` tag filter; collab WhatsApp from `Contact`. Heart glyphs removed (section titles, polaroid, footer now “Made from Hong Kong”).
 8. **UI consolidation** — repeated cards, pills, stats, contacts, timelines, and media grids extracted into `ui.tsx` / `sections.tsx`. Unused sticker/sticky-note components removed.
-9. **Login passcode** — visiting `/login` after refresh fetches Remote Config before validating; decrypt result is trimmed; missing config is distinct from a wrong code.
 10. **Icon list** — Material-style white glyphs (Android, web, video, live TV) retinted to ink so they show on cream cards.
 11. **Scroll** — entering another page always starts at the top; in-page home hashes still scroll to the section.
 12. **Channel avatar** — YouTube `site-card` uses the Android drawable `youtube_icon.png`, not the about-me polaroid.

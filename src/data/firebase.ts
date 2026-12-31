@@ -37,7 +37,6 @@ export function getFirebase(): FirebaseClients {
   const remoteConfig = getRemoteConfig(app)
   remoteConfig.settings.minimumFetchIntervalMillis = 0
   remoteConfig.defaultConfig = {
-    master_login: '',
     youtube_social: '',
   }
   clients = {

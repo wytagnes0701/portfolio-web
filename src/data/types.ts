@@ -27,12 +27,6 @@ export type EduItem = {
   description: string
 }
 
-export type MasterLogin = {
-  email: string
-  password: string
-  passCode: string
-}
-
 export type MasterAccountInfo = {
   whatsApp: string
   email: string

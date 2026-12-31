@@ -2,7 +2,6 @@ import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth'
 import { child, get, ref as dbRef } from 'firebase/database'
 import { ensureInitialized, fetchAndActivate, getValue } from 'firebase/remote-config'
-import { decryptAesCbc } from './aes'
 import { sortWorkingExperience } from './experience'
 import { getFirebase, isFirebaseConfigured } from './firebase'
 import { decodeRtdbNewlines } from '../lib/format'
@@ -12,7 +11,6 @@ import type {
   EduItem,
   ExpItem,
   MasterAccountInfo,
-  MasterLogin,
   PortfolioItem,
   PortfolioSnapshot,
   YoutubeChannel,
@@ -231,16 +229,6 @@ function readField(source: Record<string, unknown>, ...keys: string[]) {
   return ''
 }
 
-function parseMasterLogin(raw: string): MasterLogin | null {
-  const source = readJsonObject(raw)
-  if (!source) return null
-  const email = readField(source, 'email')
-  const password = readField(source, 'password')
-  const passCode = readField(source, 'passCode', 'passcode')
-  if (!email || !password || !passCode) return null
-  return { email, password, passCode }
-}
-
 function parseYoutubeSocial(raw: string): YoutubeSocial {
   const source = readJsonObject(raw)
   if (!source) return emptyYoutubeSocial
@@ -279,26 +267,19 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   const [youtubeSocial, setYoutubeSocial] = useState<YoutubeSocial>(emptyYoutubeSocial)
   const [liveStats, setLiveStats] = useState<YoutubeLiveStats | null>(null)
   const [liveVideos, setLiveVideos] = useState<YoutubeLiveVideo[]>([])
-  const [masterLogin, setMasterLogin] = useState<MasterLogin | null>(null)
   const [loginEmail, setLoginEmail] = useState('')
   const [isReady, setIsReady] = useState(false)
-  const masterLoginRef = useRef<MasterLogin | null>(null)
   const liveLoadId = useRef(0)
 
   const fetchConfig = useCallback(async () => {
-    if (masterLoginRef.current) return masterLoginRef.current
     if (!isFirebaseConfigured()) {
       throw new Error('missing-config')
     }
     const { remoteConfig } = getFirebase()
     await fetchAndActivate(remoteConfig)
     await ensureInitialized(remoteConfig)
-    const nextLogin = parseMasterLogin(getValue(remoteConfig, 'master_login').asString())
     const nextSocial = parseYoutubeSocial(getValue(remoteConfig, 'youtube_social').asString())
-    masterLoginRef.current = nextLogin
-    setMasterLogin(nextLogin)
     setYoutubeSocial(nextSocial)
-    return nextLogin
   }, [])
 
   const loadAll = useCallback(async () => {
@@ -357,7 +338,12 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     async (email: string, password: string) => {
       const { auth } = getFirebase()
       await signInWithEmailAndPassword(auth, email, password)
-      await loadAll()
+      try {
+        await loadAll()
+      } catch (error) {
+        await signOut(auth)
+        throw error
+      }
       setLoginEmail(email)
     },
     [loadAll],
@@ -375,29 +361,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     setLoginEmail('')
     setIsReady(false)
   }, [])
-
-  const validatePasscode = useCallback(
-    async (passcode: string) => {
-      const login = masterLogin ?? (await fetchConfig())
-      if (!login?.passCode) {
-        throw new Error('missing-config')
-      }
-      try {
-        const expected = await decryptAesCbc(login.passCode)
-        return passcode.trim() === expected
-      } catch {
-        return false
-      }
-    },
-    [fetchConfig, masterLogin],
-  )
-
-  const fillMasterCredentials = useCallback(async () => {
-    const login = masterLogin ?? (await fetchConfig())
-    if (!login) throw new Error('Master login is not available')
-    const password = await decryptAesCbc(login.password)
-    return { email: login.email, password }
-  }, [fetchConfig, masterLogin])
 
   const getProject = useCallback(
     (id: number) => snapshot.portfolios.find((item) => item.id === id),
@@ -421,8 +384,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       fetchConfig,
       login,
       logout,
-      validatePasscode,
-      fillMasterCredentials,
       getProject,
       resolveGallery,
     }),
@@ -437,8 +398,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       fetchConfig,
       login,
       logout,
-      validatePasscode,
-      fillMasterCredentials,
       getProject,
       resolveGallery,
     ],

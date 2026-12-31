@@ -1,5 +1,5 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
-import { Card, Field, Heading, Overlay, TechoButton, TextButton } from './ui'
+import { type ReactNode } from 'react'
+import { Card, Heading, Overlay, TextButton } from './ui'
 
 export function TechoDialog({
   title,
@@ -34,65 +34,6 @@ export function TechoDialog({
             Close
           </button>
         ) : null}
-      </Card>
-    </Overlay>
-  )
-}
-
-export function PassCodeDialog({
-  onDismiss,
-  onConfirm,
-  validatePasscode,
-}: {
-  onDismiss: () => void
-  onConfirm: () => void
-  validatePasscode: (value: string) => Promise<boolean> | boolean
-}) {
-  const [passcode, setPasscode] = useState('')
-  const [hidden, setHidden] = useState(true)
-  const [error, setError] = useState(false)
-  const [configError, setConfigError] = useState(false)
-
-  async function submit(event: FormEvent) {
-    event.preventDefault()
-    setError(false)
-    setConfigError(false)
-    try {
-      const ok = await validatePasscode(passcode)
-      setError(!ok)
-      if (ok) onConfirm()
-    } catch {
-      setConfigError(true)
-    }
-  }
-
-  return (
-    <Overlay>
-      <Card className="card-dialog">
-        <form onSubmit={submit}>
-          <Heading as="h2" size="dialog" className="mb-4">Enter Pass Code for master login</Heading>
-          <Field
-            label="PassCode"
-            value={passcode}
-            maxLength={6}
-            onChange={(event) => {
-              setError(false)
-              setConfigError(false)
-              setPasscode(event.target.value)
-            }}
-            type={hidden ? 'password' : 'text'}
-            error={error ? 'Incorrect PassCode' : configError ? 'Cannot Retrieve Config Data' : undefined}
-            trailing={
-              <button type="button" onClick={() => setHidden((value) => !value)}>
-                {hidden ? 'Show' : 'Hide'}
-              </button>
-            }
-          />
-          <div className="mt-5 flex justify-end gap-3">
-            <TechoButton onClick={onDismiss}>Cancel</TechoButton>
-            <TechoButton type="submit">Confirm</TechoButton>
-          </div>
-        </form>
       </Card>
     </Overlay>
   )
