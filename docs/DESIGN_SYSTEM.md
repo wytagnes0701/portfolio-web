@@ -20,6 +20,8 @@ Caveat gives small handwritten accents, Zen Kaku Gothic New sets headings and No
 
 ## Composition
 
+![Notebook actions, media cards, cover pager and travel tags from the sample](images/design-system.png)
+
 - **Notebook** groups the greeting, calls to action and StatRow. **Polaroid** frames the profile image.
 - **Card**, **Pill**, **Badge**, **Field** and **Select** provide consistent surfaces and controls. Keep visible labels and keyboard focus.
 - **Tabs** select a TimelineCard. **MediaGrid** lays out MediaCard buttons. **CoverPager** handles still images and gestures.
@@ -28,4 +30,4 @@ Caveat gives small handwritten accents, Zen Kaku Gothic New sets headings and No
 
 [Project grid](images/projects.png) · [Detail and carousel](images/project-detail.png) · [Gallery](images/gallery.png)
 
-Use shared tokens and existing components first. Check text contrast, zoom, touch targets and content order before merging. The screenshots document layout, not an accessibility certification.
+Use shared tokens and existing components first. Check text contrast, zoom, touch targets and content order before merging. The screenshots document layout. Test accessibility separately.

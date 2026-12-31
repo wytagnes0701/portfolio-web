@@ -9,6 +9,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-345a85)
 ![Vite](https://img.shields.io/badge/Vite-8-675789)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-347479)
+![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-364451)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20RTDB-945d32)
 
 [![Notebook homepage, project filters, case study and gallery using fictional examples](docs/images/demo.gif)](https://wytagnes0701.github.io/portfolio-web/demo.html)
