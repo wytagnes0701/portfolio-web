@@ -11,4 +11,4 @@ Use Node.js 22 and npm from the repository root. Run `npm ci` followed by `npm r
 3. Restart Vite and open the root. The optional `VITE_YOUTUBE_API_KEY` enables channel statistics. Restrict it by API and referrer. Browser variables are public.
 4. For [verification](VERIFICATION.md), install Google Chrome. The smoke test uses Playwright with the installed Chrome binary.
 
-The browser needs no sign-in, Firebase SDK or administrative credentials. Only maintainers publishing data need the Firebase CLI.
+The browser needs no sign-in, Firebase SDK or administrative credentials. The scheduled production publisher runs separately.

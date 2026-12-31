@@ -7,5 +7,5 @@ Use [private vulnerability reporting](https://github.com/wytagnes0701/portfolio-
 - Treat browser bundles, public assets, client environment values and Remote Config as readable by visitors. Store privileged operations on a trusted backend.
 - For exposed credentials, revoke or rotate them at their source, invalidate affected sessions and check access logs. Removing a file does not erase earlier copies.
 - Coordinate changes to shared services with the Android maintainer. Retire obsolete credential-bearing configuration across clients.
-- Allow unauthenticated reads only below `/publicPortfolio`. Deny client writes everywhere. Test denied reads independently, keep administrative credentials off Pages and review [publication](docs/DEPLOYMENT.md) before changing fields.
+- Allow unauthenticated reads only below `/publicPortfolio`. Deny visitor writes everywhere. Only the restricted publisher identity may replace the public snapshot. Test denied reads independently, keep administrative credentials off Pages and review [publication](docs/DEPLOYMENT.md) before changing fields.
 - Check the deployed site, review previous build artifacts and close the report after verifying remediation.

@@ -13,7 +13,7 @@ The web app reads one document at `/publicPortfolio.json`. The table lists its c
 | `Education` | `Id`, `Year`, `Title`, `Subtitle` and `Description`. Higher IDs appear first. |
 | `YoutubeChannel` | `Handle`, `ChannelId`, channel copy, counts, `Pillars`, `Tags` and `Videos`. Each video needs an `Id`. |
 
-The [publisher](../scripts/public_data.py) excludes Contact, collaboration fields, external project links and secondary exam scores. New record IDs require review. Never add private descendants to the public node.
+The [scheduled publisher](DEPLOYMENT.md#publish-content-independently-of-pages) excludes Contact, collaboration fields and external project links. New records require explicit opt-in. Keep exam results private. Never add private descendants to the public node.
 
 ## Fictional development fixture
 

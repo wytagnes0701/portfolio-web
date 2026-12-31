@@ -25,7 +25,7 @@ The [sample entry](src/demo.tsx) supplies its own in-memory context. It never mo
 ```mermaid
 flowchart LR
   Android["Separate Android app"] --> DB[(Realtime Database)]
-  DB --> Review["Maintainer filters and reviews"] --> Public["publicPortfolio"] --> Parser["Parse and order records"]
+  DB --> Review["Private scheduled sync filters approved records"] --> Public["publicPortfolio"] --> Parser["Parse and order records"]
   Parser --> State["React context"]
   Local["Local cover map"] --> State
   API["Optional YouTube API"] --> Merge["Merge by video ID"]
@@ -34,7 +34,7 @@ flowchart LR
   State --> Pages["Projects, timeline and contact"]
 ```
 
-Each read times out after 15 seconds. A first failure offers retry and the sample. A later failure keeps the last loaded view with a warning. Visible tabs refresh every five minutes and when returning to the tab. YouTube enrichment runs independently. See [publication](docs/DEPLOYMENT.md) for the separate review step.
+Each read times out after 15 seconds. A first failure offers retry and the sample. A later failure keeps the last loaded view with a warning. Visible tabs refresh every five minutes and when returning to the tab. YouTube enrichment runs independently. See [publication](docs/DEPLOYMENT.md) for the 15-minute sync schedule.
 
 ## Route map
 
