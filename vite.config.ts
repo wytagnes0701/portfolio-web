@@ -10,5 +10,6 @@ function viteBase() {
 
 export default defineConfig({
   base: viteBase(),
+  build: { rolldownOptions: { input: ['index.html', 'demo.html'] } },
   plugins: [react(), tailwindcss()],
 })

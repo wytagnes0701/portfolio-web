@@ -86,6 +86,9 @@ export function LoginPage() {
               {strings.login.toUpperCase()}
             </Pill>
           </form>
+          <a className="mt-5 block text-center text-sm underline" href={import.meta.env.BASE_URL + 'demo.html'}>
+            Explore a sample portfolio without signing in
+          </a>
         </Card>
         <div className="mt-8 flex items-end justify-between">
           <Copy variant="caption">{strings.appVersionCaption(SITE_VERSION)}</Copy>

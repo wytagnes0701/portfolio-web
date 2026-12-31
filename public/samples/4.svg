@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<path fill="#c5d9cb" d="M0 0H800V450H0Z"/>
+<circle cx="520" cy="132" r="74" fill="#fff1d5"/>
+<path fill="#739685" d="M0 174L145 100 338 230 565 145 800 215V450H0Z"/>
+<path fill="#35595b" d="M0 224L108 195 290 256 440 220 670 94 800 160V450H0Z"/>
+<path fill="#c5d9cb" opacity=".48" d="M0 281H800V450H0Z"/>
+<path fill="#fff1d5" d="M520 290v-102l-66 102zm6 0v-70l42 70zm-85 6h138l-18 14h-99Z"/>
+<path stroke="#fff1d5" stroke-width="3" opacity=".67" d="M460 322h75m-44 10h76m-85 12h51"/>
+</svg>
