@@ -77,7 +77,7 @@ Away from the keyboard, I plan trips to Japan and share travel guides on YouTube
   statViews: 'Views',
   contactDeveloper: 'Developer',
   contactYoutuber: 'YouTuber',
-  developerInvite: 'Explore my open-source projects on GitHub.',
+  developerInvite: 'Get in touch about software projects and opportunities.',
   youtubeSocialInvite: '活動平台：YouTube、Facebook、Instagram。其他平台均沒有經營。',
   aboutEyebrow: 'about me',
   workEyebrow: 'selected work',

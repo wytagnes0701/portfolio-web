@@ -1,3 +1,4 @@
+import type { PublicContacts } from './contacts'
 import { createContext, useContext } from 'react'
 import type {
   PortfolioItem,
@@ -9,6 +10,7 @@ import type {
 
 export type PortfolioContextValue = {
   snapshot: PortfolioSnapshot
+  contacts?: PublicContacts
   youtubeSocial: YoutubeSocial
   liveStats: YoutubeLiveStats | null
   liveVideos: YoutubeLiveVideo[]

@@ -22,13 +22,18 @@ try {
     const url = new URL(request.url())
     if (/identitytoolkit|securetoken|firebaseremoteconfig/.test(url.hostname)) violations.push('auth')
     if (/firebaseio\.com$|firebasedatabase\.app$|fixture\.invalid$/.test(url.hostname)) {
-      if (url.pathname !== '/publicPortfolio.json' || request.method() !== 'GET' ||
+      if (!['/publicPortfolio.json', '/publicContacts.json'].includes(url.pathname) || request.method() !== 'GET' ||
           url.search || request.headers().authorization) violations.push('unexpected database request')
       reads++
       if (!deployed) return route.fulfill({
         status: unavailable ? 503 : 200,
         headers: { 'access-control-allow-origin': '*' },
-        json: unavailable ? null : {
+        json: unavailable ? null : url.pathname === '/publicContacts.json' ? {
+          Email: 'hello@example.org', WhatsApp: '+1 2025550123', CollabEmail: 'video@example.org',
+          LinkedIn: 'https://www.linkedin.com/in/example', Web: 'https://example.org/cv',
+          InstagramUrl: 'https://www.instagram.com/example/', InstagramHandle: '@example',
+          FacebookUrl: 'https://www.facebook.com/example/', FacebookHandle: 'example',
+        } : {
           Portfolio: [{ ID: 0, Title: 'Example project', Cover: 'portfolio_1_cover' }],
           WorkingExperience: [{ Id: 1, Title: ['Example studio'] }],
           Education: [{ Id: 1, Title: 'Sample school' }],
@@ -53,13 +58,26 @@ try {
   const title = deployed ? 'SoePay' : 'Example project'
   await page.getByText(title, { exact: true }).first().waitFor()
   assert.ok(reads > 0)
-  assert.equal(await page.locator('input[type=password], a[href^="mailto:"], a[href*="wa.me"]').count(), 0)
-  assert.doesNotMatch(await page.locator('body').innerText(), /\b(log(in|out)|sign in|WhatsApp)\b/i)
+  async function checkContacts() {
+    await page.locator('a[href^="https://wa.me/"]').first().waitFor()
+    assert.equal(await page.locator('a[href^="mailto:"]').count(), 2)
+    for (const label of ['WhatsApp', 'Web CV', 'LinkedIn', 'GitHub', 'Instagram', 'Facebook']) {
+      assert.ok(await page.getByRole('link', { name: new RegExp(label, 'i') }).count(), label)
+    }
+    assert.equal(await page.locator('input[type=password]').count(), 0)
+    assert.doesNotMatch(await page.locator('body').innerText(), /\b(log(in|out)|sign in)\b/i)
+  }
+  await checkContacts()
   await page.getByText(title, { exact: true }).first().click()
   await page.waitForURL('**/project/0', { waitUntil: 'domcontentloaded' })
   await page.setViewportSize({ width: 1360, height: 850 })
   await page.reload({ waitUntil: 'domcontentloaded' })
   await page.getByText(title, { exact: true }).first().waitFor()
+  await visit('contact')
+  await checkContacts()
+  await visit('youtube')
+  await page.locator('a[href^="mailto:"]').first().waitFor()
+  assert.equal(await page.locator('a[href^="https://wa.me/"]').count(), 1)
   await visit('login')
   await page.waitForURL(site, { waitUntil: 'domcontentloaded' })
   await page.getByText(title, { exact: true }).first().waitFor()

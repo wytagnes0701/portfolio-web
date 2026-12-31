@@ -21,7 +21,7 @@ import { videosFor, youtubeThumb } from '../data/youtube'
 
 export function HomePage() {
   const navigate = useNavigate()
-  const { snapshot, youtubeSocial, liveStats, liveVideos } = usePortfolio()
+  const { snapshot, contacts, youtubeSocial, liveStats, liveVideos } = usePortfolio()
   const channel = snapshot.youtubeChannel
   const latestVideos = videosFor(channel, liveVideos, null).slice(0, 6)
 
@@ -132,13 +132,13 @@ export function HomePage() {
             <ContactGroup
               title={strings.contactDeveloper}
               subtitle={strings.developerInvite}
-              items={developerContacts()}
+              items={developerContacts(contacts)}
             />
             <ContactGroup
               title={strings.contactYoutuber}
               kicker={channel.channelName || strings.youtubeChannelName}
               subtitle={strings.youtubeSocialInvite}
-              items={youtuberSocialContacts(channel, youtubeSocial)}
+              items={youtuberSocialContacts(channel, youtubeSocial, contacts)}
             />
           </TwoCol>
         </Section>

@@ -28,7 +28,7 @@ export function AboutPage() {
 }
 
 export function ContactPage() {
-  const { snapshot, youtubeSocial } = usePortfolio()
+  const { snapshot, contacts, youtubeSocial } = usePortfolio()
   return (
     <PageWrap>
       <SectionHeading eyebrow={strings.contactEyebrow} title={strings.labelContact} />
@@ -36,13 +36,13 @@ export function ContactPage() {
         <ContactGroup
           title={strings.contactDeveloper}
           subtitle={strings.developerInvite}
-          items={developerContacts()}
+          items={developerContacts(contacts)}
           variant="row"
         />
         <ContactGroup
           title={strings.contactYoutuber}
           subtitle={strings.youtubeSocialInvite}
-          items={youtuberSocialContacts(snapshot.youtubeChannel, youtubeSocial)}
+          items={youtuberSocialContacts(snapshot.youtubeChannel, youtubeSocial, contacts)}
           variant="row"
         />
       </TwoCol>

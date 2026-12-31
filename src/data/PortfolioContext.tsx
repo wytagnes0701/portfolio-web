@@ -1,20 +1,22 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { PortfolioContext } from './portfolio-context'
+import { parseContacts, type PublicContacts } from './contacts'
 import { parseSnapshot } from './snapshot'
 import type { PortfolioSnapshot, YoutubeLiveData } from './types'
 import { emptyYoutubeSocial, fetchYoutubeLive } from './youtube'
 
-async function readPublicPortfolio(signal: AbortSignal) {
+async function readPublic(path: 'publicPortfolio' | 'publicContacts', signal: AbortSignal) {
   const base = import.meta.env.VITE_FIREBASE_DATABASE_URL?.replace(/\/$/, '')
   if (!base) throw new Error('Missing database URL')
-  const response = await fetch(`${base}/publicPortfolio.json`, {
+  const response = await fetch(`${base}/${path}.json`, {
     signal, credentials: 'omit', cache: 'no-store',
   })
   if (!response.ok) throw new Error('Portfolio unavailable')
-  return parseSnapshot(await response.json())
+  return response.json() as Promise<unknown>
 }
 
 export function PortfolioProvider({ children }: { children: ReactNode }) {
+  const [contacts, setContacts] = useState<PublicContacts>({})
   const [snapshot, setSnapshot] = useState<PortfolioSnapshot | null>(null)
   const [live, setLive] = useState<YoutubeLiveData | null>(null)
   const [failed, setFailed] = useState(false)
@@ -29,7 +31,9 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       pending = controller
       const timer = window.setTimeout(() => controller.abort(), 15000)
       try {
-        const data = await readPublicPortfolio(controller.signal)
+        const raw = await readPublic('publicPortfolio', controller.signal)
+        if (!raw || typeof raw !== 'object') throw new Error('Missing portfolio')
+        const data = parseSnapshot(raw as Record<string, unknown>)
         if (active) {
           setSnapshot(previous => JSON.stringify(previous) === JSON.stringify(data) ? previous : data)
           setFailed(false)
@@ -51,6 +55,29 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       active = false
       pending?.abort()
       window.clearInterval(interval)
+      document.removeEventListener('visibilitychange', refreshVisible)
+    }
+  }, [attempt])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    async function refreshContacts() {
+      try {
+        const data = await readPublic('publicContacts', AbortSignal.any([
+          controller.signal, AbortSignal.timeout(10000),
+        ]))
+        if (!controller.signal.aborted) setContacts(parseContacts(data))
+      } catch {
+        if (!controller.signal.aborted) setContacts({})
+      }
+    }
+    const refreshVisible = () => { if (!document.hidden) void refreshContacts() }
+    void refreshContacts()
+    const timer = window.setInterval(refreshVisible, 300000)
+    document.addEventListener('visibilitychange', refreshVisible)
+    return () => {
+      controller.abort()
+      window.clearInterval(timer)
       document.removeEventListener('visibilitychange', refreshVisible)
     }
   }, [attempt])
@@ -84,7 +111,12 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   return (
     <PortfolioContext.Provider value={{
       snapshot,
-      youtubeSocial: { ...emptyYoutubeSocial, channelUrl: 'https://www.youtube.com/' + handle },
+      contacts,
+      youtubeSocial: {
+        ...emptyYoutubeSocial,
+        ...contacts,
+        channelUrl: contacts.channelUrl || 'https://www.youtube.com/' + handle,
+      },
       liveStats: live?.stats ?? null,
       liveVideos: live?.videos ?? [],
       getProject: id => snapshot.portfolios.find(item => item.id === id),
