@@ -2,7 +2,13 @@
 
 [Overview](README.md) · [Roadmap](ROADMAP.md)
 
-## Unreleased
+## Public portfolio · 2026-12-31
+
+- Open the homepage without an account. Preserve old links, project galleries and the separate sample.
+- Publish reviewed fields to a read-only Firebase child and refresh visible pages every five minutes.
+- Test permission boundaries, retry and navigation before Pages deployment.
+
+## Previous changes
 
 - Replaced the shared passcode shortcut with individual Firebase sign-in and sign-out after failed initial reads.
 - Added an isolated sample entry, fictional projects, responsive screenshots and a guided tour.

@@ -2,7 +2,7 @@
 
 **A Hong Kong software engineer’s digital notebook for interactive projects, Android apps and travel stories.**
 
-[**Explore the sample portfolio**](https://wytagnes0701.github.io/portfolio-web/demo.html) · [Sign in to the live site](https://wytagnes0701.github.io/portfolio-web/) · [Architecture](ARCHITECTURE.md) · [Guides](#guides)
+[**Visit the live portfolio**](https://wytagnes0701.github.io/portfolio-web/) · [Sample projects](https://wytagnes0701.github.io/portfolio-web/demo.html) · [Architecture](ARCHITECTURE.md) · [Guides](#guides)
 
 [![Pages checks](https://github.com/wytagnes0701/portfolio-web/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/wytagnes0701/portfolio-web/actions/workflows/pages.yml)
 ![React 19](https://img.shields.io/badge/React-19-375865)
@@ -10,11 +10,11 @@
 ![Vite](https://img.shields.io/badge/Vite-8-675789)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-347479)
 ![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-364451)
-![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20RTDB-945d32)
+![Firebase](https://img.shields.io/badge/Firebase-Public%20RTDB-945d32)
 
 [![Notebook homepage, project filters, case study and gallery using fictional examples](docs/images/demo.gif)](https://wytagnes0701.github.io/portfolio-web/demo.html)
 
-The public tour uses six fictional projects and sample career entries. It runs without an account or Firebase configuration. The live portfolio requires an authorized account.
+The public tour uses six fictional projects and sample career entries. It runs without an account or Firebase configuration. The live site opens directly to real projects, career highlights and a travel channel. No account is required.
 
 ## Take a one-minute tour
 
@@ -27,7 +27,7 @@ The public tour uses six fictional projects and sample career entries. It runs w
 
 ## Design and engineering
 
-A Japanese stationery theme ties together paper textures, washi tape and Polaroid portraits. The same React components serve the sample and live routes. The live client shares a Firebase data model with a separate Android app.
+A Japanese stationery theme ties together paper textures, washi tape and Polaroid portraits. The same React components serve the sample and live routes. The live client reads a reviewed public snapshot from Firebase. The Android app keeps its private access controls.
 
 ![The notebook at desktop, tablet and phone widths](docs/images/responsive.png)
 
@@ -42,7 +42,7 @@ npm ci
 npm run dev
 ```
 
-Open `/demo.html` on the URL Vite prints. For authenticated development, follow [Installation](docs/INSTALLATION.md).
+Open `/demo.html` on the URL Vite prints. For live development, follow [Installation](docs/INSTALLATION.md).
 
 ## Guides
 

@@ -4,7 +4,7 @@
 
 ## Notebook
 
-Use the section links for About, Portfolio, Working Experience, Education, YouTube and Contact. On small screens open **Menu** first. The name in the header returns to the notebook. The sample banner links back to sign-in.
+Use the section links for About, Portfolio, Working Experience, Education, YouTube and Contact. On small screens open **Menu** first. The name in the header returns to the notebook. The sample banner opens the live portfolio.
 
 ![Sample homepage with notebook and navigation](images/overview.png)
 
@@ -28,8 +28,8 @@ On Home the tags are labels. On the channel page select a price tag to filter vi
 
 ![Sample travel channel with display labels and selectable tags](images/youtube.png)
 
-On the live site, **更多** opens the video list. **前往頻道** opens the external channel when configured. Developer and creator contacts are separate. LinkedIn and Web CV can open in a browser or as QR codes on the contact page.
+On the live site, **更多** opens the video list. **前往頻道** opens the external channel when configured. Developer and creator contacts are separate. Use GitHub for development projects and YouTube for travel content.
 
 ## Live access
 
-Use an authorized email and password. The form requires at least eight password characters. Confirm logout in the footer when finished. A reload may require another sign-in. See [Troubleshooting](TROUBLESHOOTING.md).
+[Open the homepage](https://wytagnes0701.github.io/portfolio-web/) directly. Refreshing a project restores that project. If loading fails, choose **Try again** or browse the sample. See [Troubleshooting](TROUBLESHOOTING.md).

@@ -5,7 +5,7 @@ import { PortfolioLayout } from './components/Layout'
 import { PortfolioProvider } from './data/PortfolioContext'
 import { ScrollOnRouteChange } from './hooks/ScrollOnRouteChange'
 
-const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined
+const routerBasename = import.meta.env.BASE_URL
 
 export default function App() {
   return (

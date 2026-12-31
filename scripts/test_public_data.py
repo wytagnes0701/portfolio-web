@@ -24,3 +24,22 @@ class PublicBoundary(unittest.TestCase):
                 select({'Title': value}, 'Title')
         with self.assertRaises(ValueError):
             rows([{'Id': 1}, {'Id': 1}], 'Id', {1}, 'Id')
+
+    def test_complete_projection(self):
+        from public_data import project
+        channel = dict.fromkeys(('ChannelName ChannelId Handle CreatorName CreatorBio Description '
+                                 'JoinedDate Pillars Tags Slogan SubscriberCount VideoCount ViewCount').split(), 'demo')
+        channel.update(CollabEmail='private', Videos=[None, {
+            'Id': 'QwSAotNTsnM', 'Title': 'demo', 'Tags': ['test'], 'secret': 'private'}])
+        row = dict(Id=2, Title='demo', Year='2020', Subtitle='demo', Description='demo')
+        data = project({
+            'Portfolio': [dict(ID=0, Title='demo', BasicInfo='', Description='', Cover='portfolio_1_cover',
+                               ImgURL='', VidURL='', TypeID=1, TagIndex=[1], FurtherInfo='private')],
+            'Contact': {'Email': 'private'},
+            'WorkingExperience': [dict(row, TechSkillStat='private')],
+            'Education': [dict(row, Id=1, Description='private'), row],
+            'YoutubeChannel': channel,
+        })
+        self.assertNotIn('private', str(data))
+        self.assertEqual(data['Portfolio'][0]['ID'], 0)
+        self.assertEqual(data['Education'], [row])

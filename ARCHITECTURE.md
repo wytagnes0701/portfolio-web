@@ -7,10 +7,8 @@
 ```mermaid
 flowchart TD
   A["index.html"] --> B["BrowserRouter under Vite base"]
-  B --> C["Splash and email sign-in"]
-  C --> D["Firebase Authentication"]
-  D --> E["PortfolioProvider loads five database paths"]
-  E --> F["ProtectedLayout"]
+  B --> E["PortfolioProvider reads publicPortfolio"]
+  E --> F["PortfolioLayout"]
   F --> G["Shared portfolio routes"]
   H["demo.html"] --> I["HashRouter and sample context"]
   I --> G
@@ -18,7 +16,7 @@ flowchart TD
   G --> K["ScrollOnRouteChange"]
 ```
 
-The signed-in entry uses [App](src/App.tsx) and [PortfolioProvider](src/data/PortfolioContext.tsx). The splash signs out before opening login. Direct visits to protected routes require a ready in-memory snapshot. Refreshing clears that snapshot. A failed initial database read signs the user back out.
+[App](src/App.tsx) renders [PortfolioProvider](src/data/PortfolioContext.tsx) on every direct visit. A single anonymous REST request supplies all sections. The browser sends no credentials to the database. The provider mounts routes after parsing the response, including on deep links.
 
 The [sample entry](src/demo.tsx) supplies its own in-memory context. It never mounts the live provider. Its fragment routes survive static hosting without a server rewrite. Both entries render [the same pages](src/portfolioRoutes.tsx). The scroll helper watches location changes alongside the routes.
 
@@ -27,9 +25,8 @@ The [sample entry](src/demo.tsx) supplies its own in-memory context. It never mo
 ```mermaid
 flowchart LR
   Android["Separate Android app"] --> DB[(Realtime Database)]
-  DB --> Parser["Parse and order records"]
+  DB --> Review["Maintainer filters and reviews"] --> Public["publicPortfolio"] --> Parser["Parse and order records"]
   Parser --> State["React context"]
-  RC["Remote Config social links"] --> State
   Local["Local cover map"] --> State
   API["Optional YouTube API"] --> Merge["Merge by video ID"]
   State --> Merge
@@ -37,13 +34,13 @@ flowchart LR
   State --> Pages["Projects, timeline and contact"]
 ```
 
-The clients share content. They have separate navigation and release cycles. Reads run in parallel with a 20-second timeout. YouTube enrichment runs after the snapshot is ready. A load counter discards stale results after logout. Database rules must enforce access independently of React.
+Each read times out after 15 seconds. A first failure offers retry and the sample. A later failure keeps the last loaded view with a warning. Visible tabs refresh every five minutes and when returning to the tab. YouTube enrichment runs independently. See [publication](docs/DEPLOYMENT.md) for the separate review step.
 
 ## Route map
 
 | Route | Responsibility |
 | --- | --- |
-| `/` and `/login` | Live entry and sign-in |
+| `/` and `/login` | Homepage and legacy redirect |
 | `/home` | Sections for about, work, experience, education, videos and contact |
 | `/projects` | Year and type filters |
 | `/project/:itemId` and `/gallery/:itemId` | Lookup by numeric ID, media and enlargement |
@@ -51,4 +48,4 @@ The clients share content. They have separate navigation and release cycles. Rea
 | `/youtube` | Channel, tag selection and player |
 | `/more`, `/about` and `/contact` | Secondary navigation and profile |
 
-Unknown live routes return to splash. Unknown sample routes return to sample home. See [UI composition](docs/DESIGN_SYSTEM.md).
+Unknown live routes return home. Unknown sample routes return to sample home. See [UI composition](docs/DESIGN_SYSTEM.md).
