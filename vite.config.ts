@@ -13,6 +13,5 @@ export default defineConfig({
   define: process.env.GITHUB_EVENT_NAME === 'pull_request'
     ? { 'import.meta.env.VITE_FIREBASE_DATABASE_URL': JSON.stringify('https://fixture.invalid') }
     : {},
-  build: { rolldownOptions: { input: ['index.html', 'demo.html'] } },
   plugins: [react(), tailwindcss()],
 })

@@ -102,7 +102,6 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
             setFailed(false)
             setAttempt(n => n + 1)
           }}>Try again</button>
-          <a className="underline" href={import.meta.env.BASE_URL + 'demo.html'}>Browse sample projects</a>
         </>
       ) : <p role="status">Loading portfolio…</p>}
     </main>
