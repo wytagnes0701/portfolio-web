@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Card, Chip, EmptyState, MediaCard, MediaGrid, PageWrap, Pill, SectionHeading, Select } from '../components/ui'
 import { usePortfolio } from '../data/portfolio-context'
 import { PROJECT_TYPES } from '../data/skills'
-import { strings, YEAR_FILTERS } from '../data/strings'
+import { strings } from '../data/strings'
 
 export function ProjectsPage() {
   const navigate = useNavigate()
@@ -14,10 +14,14 @@ export function ProjectsPage() {
   const [appliedYear, setAppliedYear] = useState('')
   const [appliedTypeId, setAppliedTypeId] = useState<number | ''>('')
 
+  const years = useMemo(
+    () => [...new Set(snapshot.portfolios.flatMap(item => item.years))].sort().reverse(),
+    [snapshot.portfolios],
+  )
   const projects = useMemo(() => {
     return snapshot.portfolios.filter((item) => {
-      const matchesType = appliedTypeId === '' || item.typeID === appliedTypeId
-      const matchesYear = !appliedYear || item.basicInfo.includes(appliedYear)
+      const matchesType = appliedTypeId === '' || item.typeIDs.includes(appliedTypeId)
+      const matchesYear = !appliedYear || item.years.includes(appliedYear)
       return matchesType && matchesYear
     })
   }, [snapshot.portfolios, appliedTypeId, appliedYear])
@@ -35,15 +39,15 @@ export function ProjectsPage() {
 
       {filtersOpen ? (
         <Card pad="md" className="mb-8 grid gap-4 md:grid-cols-2">
-          <Select value={year} onChange={(event) => setYear(event.target.value)}>
+          <Select aria-label={strings.labelYear} className="min-w-0 w-full" value={year} onChange={(event) => setYear(event.target.value)}>
             <option value="">{strings.labelYear}</option>
-            {YEAR_FILTERS.map((item) => (
+            {years.map((item) => (
               <option key={item} value={item}>
                 {item}
               </option>
             ))}
           </Select>
-          <Select value={typeId} onChange={(event) => setTypeId(event.target.value ? Number(event.target.value) : '')}>
+          <Select aria-label={strings.labelProjectType} className="min-w-0 w-full" value={typeId} onChange={(event) => setTypeId(event.target.value ? Number(event.target.value) : '')}>
             <option value="">{strings.labelProjectType}</option>
             {PROJECT_TYPES.map((type) => (
               <option key={type.id} value={type.id}>
@@ -86,9 +90,10 @@ export function ProjectsPage() {
           {projects.map((item) => (
             <MediaCard
               key={item.id}
+              featured={item.featured}
               imageUrl={item.cover}
               title={item.title}
-              subtitle={item.basicInfo}
+              subtitle={item.basicInfo.split(/\n|Position involved:|Keywords:/)[0].trim()}
               onClick={() => navigate(`/project/${item.id}`)}
             />
           ))}

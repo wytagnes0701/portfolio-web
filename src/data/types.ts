@@ -8,7 +8,9 @@ export type PortfolioItem = {
   imgURL: string[]
   tagIndex: number[]
   vidURL: string[]
-  typeID: number | null
+  typeIDs: number[]
+  featured: boolean
+  years: string[]
 }
 
 export type ExpItem = {

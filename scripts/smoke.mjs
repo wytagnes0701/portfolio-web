@@ -34,7 +34,12 @@ try {
           InstagramUrl: 'https://www.instagram.com/example/', InstagramHandle: '@example',
           FacebookUrl: 'https://www.facebook.com/example/', FacebookHandle: 'example',
         } : {
-          Portfolio: [{ ID: 0, Title: 'Example project', Cover: 'portfolio_1_cover' }],
+          Portfolio: [
+            { ID: 0, Title: 'Example project', Cover: 'portfolio_1_cover', TypeID: 1, BasicInfo: '2023' },
+            { ID: 42, Title: 'Lykos (macOS)', Cover: 'portfolio_43_cover', Featured: true,
+              TypeID: [9, 10], BasicInfo: 'Date: Dec 2026', TagIndex: [42, 7, 43, 44, 45, 46, 47],
+              ImgURL: ['portfolio_43_1', 'portfolio_43_2', 'portfolio_43_3'] },
+          ],
           WorkingExperience: [{ Id: 1, Title: ['Example studio'] }],
           Education: [{ Id: 1, Title: 'Sample school' }],
           YoutubeChannel: { Handle: '@example', ChannelName: 'Example channel' },
@@ -86,6 +91,42 @@ try {
   await visit('login')
   await page.waitForURL(site, { waitUntil: 'domcontentloaded' })
   await page.getByText(title, { exact: true }).first().waitFor()
+  if (!deployed || process.argv.includes('--lykos')) {
+    const lykos = 'Lykos (macOS)'
+    for (const width of [320, 390, 820, 1360]) {
+      await page.setViewportSize({ width, height: 844 })
+      await visit('')
+      await page.getByText(lykos, { exact: true }).first().waitFor()
+      assert.equal(await page.locator('#work h3').first().innerText(), lykos)
+      await visit('projects')
+      await page.getByText(lykos, { exact: true }).waitFor()
+      for (const type of ['9', '10', '1']) {
+        await page.getByRole('button', { name: 'Filter' }).click()
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+        const selects = page.locator('select')
+        if (!deployed) assert.deepEqual(await selects.first().locator('option').allTextContents().then(a => a.slice(1)), ['2026', '2023'])
+        await selects.first().selectOption(type === '1' ? '' : '2026')
+        await selects.last().selectOption(type)
+        await page.getByRole('button', { name: 'SEARCH' }).click()
+        assert.equal(await page.getByText(lykos, { exact: true }).count(), type === '1' ? 0 : 1)
+        if (type === '1' && !deployed) await page.getByText(title, { exact: true }).waitFor()
+      }
+      await visit('project/42')
+      await page.getByRole('link', { name: /View on GitHub/ }).waitFor()
+      assert.equal(await page.locator('a.btn-ink').getAttribute('href'), 'https://github.com/wytagnes0701/lykos')
+      for (const label of ['macOS', 'Swift', 'SwiftUI', 'AppKit', 'SceneKit', 'C', 'Agentic Coding']) {
+        await page.getByAltText(label, { exact: true }).evaluate(async img => img.decode())
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      await visit('gallery/42')
+      const images = page.locator('img[src*="portfolio_43_"]')
+      await images.nth(3).waitFor()
+      assert.equal(await images.count(), 4)
+      await images.evaluateAll(items => Promise.all(items.map(img => img.decode())))
+      await page.getByRole('button', { name: 'Enlarge Lykos (macOS) image 4' }).click()
+      await images.nth(4).waitFor()
+    }
+  }
   assert.deepEqual(violations, [])
   assert.deepEqual(errors, [])
   console.log('Passed public contacts, retired entry redirect, home, project reload, legacy login redirect and request isolation')

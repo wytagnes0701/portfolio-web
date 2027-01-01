@@ -45,17 +45,20 @@ function asIntList(value: unknown): number[] {
 function parsePortfolio(raw: Record<string, unknown>): PortfolioItem | null {
   const id = asNumber(raw.ID ?? raw.Id)
   if (id == null) return null
+  const basicInfo = asString(raw.BasicInfo)
   return {
     id,
     title: asString(raw.Title),
-    basicInfo: asString(raw.BasicInfo),
+    basicInfo,
+    years: basicInfo.match(/(?<!\d)(?:19|20)\d{2}(?!\d)/g) ?? [],
     description: splitLines(raw.Description),
     furtherInfo: splitLines(raw.FurtherInfo),
     cover: asString(raw.Cover) || null,
     imgURL: splitLines(raw.ImgURL),
     tagIndex: asIntList(raw.TagIndex),
     vidURL: splitLines(raw.VidURL),
-    typeID: asNumber(raw.TypeID),
+    typeIDs: asIntList(Array.isArray(raw.TypeID) ? raw.TypeID : [raw.TypeID]),
+    featured: raw.Featured === true,
   }
 }
 
@@ -176,6 +179,7 @@ export function parseSnapshot(raw: Record<string, unknown>): PortfolioSnapshot {
   const portfolios = snapshotToOrderedList(raw.Portfolio)
     .map(parsePortfolio)
     .filter((item): item is PortfolioItem => item != null)
+    .sort((a, b) => Number(b.featured) - Number(a.featured))
     .map((item) => ({
       ...item,
       cover: localPortfolioUrl(item.cover),

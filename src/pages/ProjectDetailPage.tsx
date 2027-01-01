@@ -7,6 +7,9 @@ import { SKILLS, skillsFromTagIndex } from '../data/skills'
 import { strings } from '../data/strings'
 import { publicUrl } from '../lib/format'
 
+// Keep repository destinations independent of user-supplied text.
+const repositories = new Map([[42, 'https://github.com/wytagnes0701/lykos']])
+
 function displayBasicInfo(text: string) {
   return text.replace(/\s+(?=(Date:|Position involved:|Keywords:))/g, '\n').trim()
 }
@@ -41,6 +44,7 @@ export function ProjectDetailPage() {
     )
   }
 
+  const repository = repositories.get(project.id)
   const descriptionText = project.description.join('\n').trim()
   const showDescription = descriptionText.length > 0 && descriptionText !== project.basicInfo.trim()
   const videoParagraphs = [
@@ -62,6 +66,10 @@ export function ProjectDetailPage() {
         ))}
       </div>
     ) : null
+
+  const projectLinks = repository && (
+    <a className="btn-ink mt-5" href={repository} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+  )
 
   const furtherInfo =
     project.furtherInfo.length > 0 ? (
@@ -88,6 +96,7 @@ export function ProjectDetailPage() {
         </div>
       ) : null}
       {skillsRow}
+      {projectLinks}
       {furtherInfo}
       {backButton('mt-8 hidden lg:inline-flex')}
     </div>
@@ -108,6 +117,7 @@ export function ProjectDetailPage() {
         </section>
       ) : null}
       {skillsRow}
+      {projectLinks}
       {furtherInfo}
       {backButton('mt-8')}
     </div>
@@ -222,8 +232,8 @@ export function GalleryPage() {
       <BackLink onClick={() => navigate(-1)}>← Back</BackLink>
       <Heading as="h1" size="page" className="mb-8">{strings.gallery}</Heading>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-        {images.map((src) => (
-          <Thumbnail key={src} src={src} onClick={() => setActive(src)} />
+        {images.map((src, index) => (
+          <Thumbnail label={`Enlarge ${project?.title} image ${index + 1}`} key={src} src={src} onClick={() => setActive(src)} />
         ))}
       </div>
       {active ? (

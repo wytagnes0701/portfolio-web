@@ -480,16 +480,30 @@ export function Chip({ children, onRemove }: { children: ReactNode; onRemove: ()
 }
 
 export function MediaCard({
+  featured,
   imageUrl,
   title,
   subtitle,
   onClick,
 }: {
+  featured?: boolean
   imageUrl?: string | null
   title: string
   subtitle?: string
   onClick: () => void
 }) {
+  if (featured) {
+    return (
+      <button type="button" onClick={onClick} className="group flex aspect-video w-full items-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-br from-[#e2e8f0] to-techo-blue p-4 text-left text-ink">
+        <img src={publicUrl(imageUrl || '/images/empty_state.png')} alt="" className="w-2/5 rounded-2xl transition duration-300 group-hover:scale-[1.03]" />
+        <div className="min-w-0">
+          <span className="rounded-full bg-paper px-3 py-1 text-xs font-semibold">Featured</span>
+          <h3 className="mt-3 text-base font-semibold leading-tight">{title}</h3>
+          <p className="mt-2 text-xs">{subtitle}</p>
+        </div>
+      </button>
+    )
+  }
   return (
     <button type="button" onClick={onClick} className="group relative overflow-hidden rounded-2xl text-left">
       <img
@@ -500,7 +514,7 @@ export function MediaCard({
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 p-4 text-white">
         <h3 className="line-clamp-2 text-sm font-medium leading-snug">{title}</h3>
-        {subtitle ? <p className="mt-1 text-xs text-white/80">{subtitle}</p> : null}
+        {subtitle ? <p className="mt-1 line-clamp-2 text-xs text-white/90">{subtitle}</p> : null}
       </div>
     </button>
   )
@@ -578,7 +592,7 @@ export function CoverPager({
               src={publicUrl(src)}
               alt=""
               draggable={false}
-              className="h-full object-cover"
+              className="h-full shrink-0 object-contain"
               style={{ width: `${100 / urls.length}%` }}
             />
           ))}
@@ -588,10 +602,10 @@ export function CoverPager({
   )
 }
 
-export function Thumbnail({ src, onClick }: { src: string; onClick: () => void }) {
+export function Thumbnail({ src, label, onClick }: { src: string; label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="site-card aspect-square overflow-hidden">
-      <img src={publicUrl(src)} alt="" className="h-full w-full object-cover" />
+    <button type="button" aria-label={label} onClick={onClick} className="site-card aspect-square overflow-hidden">
+      <img src={publicUrl(src)} alt="" className="h-full w-full object-contain" />
     </button>
   )
 }

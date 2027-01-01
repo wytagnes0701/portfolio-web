@@ -47,6 +47,12 @@ export const SKILLS: Skill[] = [
   { index: 39, key: 'PROJECTION', label: 'Projection', icon: '/icons/outline_projection.svg' },
   { index: 40, key: 'DIGITAL_PAYMENT', label: 'Digital Payment', icon: '/icons/outline_digital_payment.svg' },
   { index: 41, key: 'FIREBASE', label: 'Firebase', icon: '/icons/outline_firebase.svg' },
+  { index: 42, key: 'MACOS', label: 'macOS', icon: '/icons/outline_macos.svg' },
+  { index: 43, key: 'SWIFTUI', label: 'SwiftUI', icon: '/icons/outline_swiftui.svg' },
+  { index: 44, key: 'APPKIT', label: 'AppKit', icon: '/icons/outline_appkit.svg' },
+  { index: 45, key: 'SCENEKIT', label: 'SceneKit', icon: '/icons/outline_scenekit.svg' },
+  { index: 46, key: 'C', label: 'C', icon: '/icons/outline_c.svg' },
+  { index: 47, key: 'AGENTIC_CODING', label: 'Agentic Coding', icon: '/icons/outline_agentic.svg' },
 ]
 
 export function skillsFromTagIndex(tagIndex: number[]) {
@@ -64,4 +70,6 @@ export const PROJECT_TYPES = [
   { id: 6, key: 'THREE_D_ANIMATION_MODELLING', label: '3D ANIMATION MODELLING' },
   { id: 7, key: 'VIDEO_PRODUCTION', label: 'VIDEO PRODUCTION' },
   { id: 8, key: 'WEB_PROGRAMMING', label: 'WEB PROGRAMMING' },
+  { id: 9, key: 'SOFTWARE_DEVELOPMENT', label: 'SOFTWARE DEVELOPMENT' },
+  { id: 10, key: 'AGENTIC_CODING', label: 'AGENTIC CODING' },
 ] as const

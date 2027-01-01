@@ -64,9 +64,10 @@ export function HomePage() {
             {snapshot.portfolios.slice(0, 6).map((item) => (
               <MediaCard
                 key={item.id}
+                featured={item.featured}
                 imageUrl={item.cover}
                 title={item.title}
-                subtitle={item.basicInfo}
+                subtitle={item.basicInfo.split(/\n|Position involved:|Keywords:/)[0].trim()}
                 onClick={() => navigate(`/project/${item.id}`)}
               />
             ))}

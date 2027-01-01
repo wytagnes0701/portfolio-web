@@ -63,7 +63,7 @@ Away from the keyboard, I plan trips to Japan and share travel guides on YouTube
   heroBadge: 'Hong Kong · Software Engineer',
   heroHello: 'Hi, I am',
   heroName: 'Agnes',
-  heroTagline: 'Interactive games and Android apps — notes from code days in Hong Kong.',
+  heroTagline: 'I build macOS utilities, Android apps and interactive games in Hong Kong.',
   ctaWork: 'See selected work',
   ctaYoutube: 'YouTube channel',
   ctaCollab: 'Say hello',
@@ -95,5 +95,4 @@ Away from the keyboard, I plan trips to Japan and share travel guides on YouTube
   polaroidCaption: 'Agnes',
 } as const
 
-export const YEAR_FILTERS = ['2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023']
 export const EXPERIENCE_TABS = ['fintech', 'music education', 'event', 'media'] as const
