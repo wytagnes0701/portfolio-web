@@ -31,7 +31,15 @@ Filter by year or project type, then open a card to see the work behind it. The 
 | [![AURALBOOK case study with app artwork, project dates and Android and Java icons](docs/images/project-detail.png)](docs/images/project-detail.png) | [![Fintech tab showing mobile development roles and responsibilities at Spectra Technologies](docs/images/experience.png)](docs/images/experience.png) |
 | Explore the music education app, Agnes’s responsibilities and the [image gallery](https://wytagnes0701.github.io/portfolio-web/gallery/2). | Switch industries to compare roles, or explore [education and qualifications](https://wytagnes0701.github.io/portfolio-web/education). |
 
-For a different side of Agnes’s work, browse [Japan travel videos by topic](https://wytagnes0701.github.io/portfolio-web/youtube). The [contact page](https://wytagnes0701.github.io/portfolio-web/contact) lists separate channels for software enquiries and creator collaborations.
+### YouTube channel · 乾物女-Ting-
+
+Agnes shares Japan travel guides on [乾物女-Ting-](https://www.youtube.com/@TING.CHANNEL.777). Use the topic tags in the portfolio to find videos about itineraries, accommodation, transport and travel costs.
+
+<p align="center">
+  <a href="docs/images/youtube.png"><img src="docs/images/youtube.png" width="640" alt="乾物女-Ting- channel profile with audience statistics and Japan travel topic filters"></a>
+</p>
+
+[Browse videos by topic ↗](https://wytagnes0701.github.io/portfolio-web/youtube) · [Watch on YouTube ↗](https://www.youtube.com/@TING.CHANNEL.777) · [Contact Agnes for software enquiries or collaborations](https://wytagnes0701.github.io/portfolio-web/contact)
 
 ## Engineering
 
