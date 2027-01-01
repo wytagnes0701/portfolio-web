@@ -24,20 +24,21 @@ Filter by year or project type, then open a card to see the work behind it. The 
 
 [Browse all projects ↗](https://wytagnes0701.github.io/portfolio-web/projects) · [View the full screenshot guide](docs/USER_GUIDE.md)
 
-### Featured project · Lykos for macOS
+### Selected projects
 
-Agnes built [Lykos](https://github.com/wytagnes0701/lykos) for Apple silicon Macs. Its Dry-Run report estimates reclaimable space and identifies protected files and active processes before cleanup. The menu bar shows system activity at a glance.
-
-[![Lykos case study with a product tour, development notes and seven technology icons](docs/images/lykos.png)](docs/images/lykos.png)
-
-[Watch the 50-second tour and read the case study ↗](https://wytagnes0701.github.io/portfolio-web/project/42) · [See Clean, Dry-Run and the menu bar ↗](https://wytagnes0701.github.io/portfolio-web/gallery/42) · [View source on GitHub ↗](https://github.com/wytagnes0701/lykos)
-
-### Project details and career history
-
-| [AURALBOOK for Android ↗](https://wytagnes0701.github.io/portfolio-web/project/2) | [Working experience ↗](https://wytagnes0701.github.io/portfolio-web/experience) |
+| [Lykos · macOS ↗](https://wytagnes0701.github.io/portfolio-web/project/42) | [AURALBOOK · Android ↗](https://wytagnes0701.github.io/portfolio-web/project/2) |
 | --- | --- |
-| [![AURALBOOK case study with app artwork, project dates and Android and Java icons](docs/images/project-detail.png)](docs/images/project-detail.png) | [![Fintech tab showing mobile development roles and responsibilities at Spectra Technologies](docs/images/experience.png)](docs/images/experience.png) |
-| Explore the music education app, Agnes’s responsibilities and the [image gallery](https://wytagnes0701.github.io/portfolio-web/gallery/2). | Switch industries to compare roles, or explore [education and qualifications](https://wytagnes0701.github.io/portfolio-web/education). |
+| [![Lykos video tour and macOS development notes](docs/images/lykos.png)](docs/images/lykos.png) | [![AURALBOOK app artwork and Android development notes](docs/images/project-detail.png)](docs/images/project-detail.png) |
+| Agnes built a Swift utility that previews disk cleanup and shows Mac activity in the menu bar. | Agnes helped design and maintain Android apps for ABRSM, AMEB and Trinity aural training. |
+| [Watch the 50-second tour](https://wytagnes0701.github.io/portfolio-web/project/42) · [Source code](https://github.com/wytagnes0701/lykos) | [Read the case study](https://wytagnes0701.github.io/portfolio-web/project/2) · [App gallery](https://wytagnes0701.github.io/portfolio-web/gallery/2) |
+
+### Working experience
+
+Explore [Agnes’s roles by industry](https://wytagnes0701.github.io/portfolio-web/experience), from mobile development in music education to fintech, or view her [education and qualifications](https://wytagnes0701.github.io/portfolio-web/education).
+
+<p align="center">
+  <a href="docs/images/experience.png"><img src="docs/images/experience.png" width="640" alt="Fintech roles and mobile development responsibilities at Spectra Technologies"></a>
+</p>
 
 ### YouTube channel · 乾物女-Ting-
 

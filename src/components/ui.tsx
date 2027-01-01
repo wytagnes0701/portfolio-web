@@ -493,26 +493,22 @@ export function MediaCard({
   subtitle?: string
   onClick: () => void
 }) {
-  if (featured) {
-    return (
-      <button type="button" onClick={onClick} className="group flex aspect-video w-full items-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-br from-[#e2e8f0] to-techo-blue p-4 text-left text-ink">
-        <img src={publicUrl(imageUrl || '/images/empty_state.png')} alt="" className="w-2/5 rounded-2xl transition duration-300 group-hover:scale-[1.03]" />
-        <div className="min-w-0">
-          <span className="rounded-full bg-paper px-3 py-1 text-xs font-semibold">Featured</span>
-          <h3 className="mt-3 text-base font-semibold leading-tight">{title}</h3>
-          <p className="mt-2 text-xs">{subtitle}</p>
-        </div>
-      </button>
-    )
-  }
   return (
     <button type="button" onClick={onClick} className="group relative overflow-hidden rounded-2xl text-left">
       <img
         src={publicUrl(imageUrl || '/images/empty_state.png')}
         alt=""
-        className="aspect-video w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+        className={cx(
+          'aspect-video w-full transition duration-300 group-hover:scale-[1.03]',
+          featured ? 'bg-[#e2e8f0] object-contain pt-2 pb-12' : 'object-cover',
+        )}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+      {featured && (
+        <span className="absolute left-3 top-3 rounded-full bg-ink/80 px-2.5 py-1 text-xs font-medium text-white">
+          Featured
+        </span>
+      )}
       <div className="absolute inset-x-0 bottom-0 p-4 text-white">
         <h3 className="line-clamp-2 text-sm font-medium leading-snug">{title}</h3>
         {subtitle ? <p className="mt-1 line-clamp-2 text-xs text-white/90">{subtitle}</p> : null}
