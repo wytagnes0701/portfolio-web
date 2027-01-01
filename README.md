@@ -1,10 +1,8 @@
 # <img src="docs/images/logo.png" width="46" alt=""> Agnes Wong · Portfolio
 
-**Explore Android apps, interactive installations and travel videos by a Hong Kong software engineer.**
+**Android apps, interactive installations and Japan travel videos by Agnes Wong, a software engineer based in Hong Kong.**
 
-Agnes Wong adapted her Android portfolio for the web through **Vibe Coding** with **Grok** in **Cursor**. Each project has a shareable URL. The site keeps the Android collection’s project IDs, media names and display order.
-
-[**Open the portfolio**](https://wytagnes0701.github.io/portfolio-web/) · [Features](#features) · [Engineering](#engineering) · [Quick start](#quick-start) · [Documentation](#documentation) · [Credits](#credits)
+[**Open the portfolio ↗**](https://wytagnes0701.github.io/portfolio-web/) · [Screenshots](#screenshots) · [Engineering](#engineering) · [Quick start](#quick-start) · [Documentation](#documentation)
 
 [![Pages checks](https://github.com/wytagnes0701/portfolio-web/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/wytagnes0701/portfolio-web/actions/workflows/pages.yml)
 [![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-7d5966)](LICENSE)
@@ -13,19 +11,31 @@ Agnes Wong adapted her Android portfolio for the web through **Vibe Coding** wit
 ![Vite](https://img.shields.io/badge/Vite-8-675789)
 ![Firebase](https://img.shields.io/badge/Firebase-RTDB-945d32)
 
-[![Project browser with Android apps and interactive games](docs/images/projects.png)](https://wytagnes0701.github.io/portfolio-web/projects)
+## Screenshots
 
-## Features
+### Browse projects on desktop and mobile
 
-| I want to… | Where to go |
+Filter by year or project type, then open a card to see the work behind it. The same collection appears in a three-column grid on desktop and a single column on a phone.
+
+<p align="center">
+  <a href="docs/images/projects.png"><img src="docs/images/projects.png" width="69%" alt="Desktop project grid with SoePay, PayServer, AURALBOOK and interactive games"></a>
+  <a href="docs/images/mobile.png"><img src="docs/images/mobile.png" width="29%" alt="Mobile project list with Menu and Filter controls above stacked project cards"></a>
+</p>
+
+[Browse all projects ↗](https://wytagnes0701.github.io/portfolio-web/projects) · [View the full screenshot guide](docs/USER_GUIDE.md)
+
+### Project details and career history
+
+| [AURALBOOK for Android ↗](https://wytagnes0701.github.io/portfolio-web/project/2) | [Working experience ↗](https://wytagnes0701.github.io/portfolio-web/experience) |
 | --- | --- |
-| Find a project | [Projects](https://wytagnes0701.github.io/portfolio-web/projects) filters work by year and project type. |
-| See how an app was built | [AURALBOOK](https://wytagnes0701.github.io/portfolio-web/project/2) shows responsibilities, technologies and a screenshot gallery. |
-| Review career highlights | [Working experience](https://wytagnes0701.github.io/portfolio-web/experience) groups roles by industry. [Education](https://wytagnes0701.github.io/portfolio-web/education) lists qualifications. |
-| Plan a trip | [YouTube](https://wytagnes0701.github.io/portfolio-web/youtube) groups Japan travel videos by topic. |
-| Get in touch | [Contact](https://wytagnes0701.github.io/portfolio-web/contact) separates software enquiries from creator collaborations. |
+| [![AURALBOOK case study with app artwork, project dates and Android and Java icons](docs/images/project-detail.png)](docs/images/project-detail.png) | [![Fintech tab showing mobile development roles and responsibilities at Spectra Technologies](docs/images/experience.png)](docs/images/experience.png) |
+| Explore the music education app, Agnes’s responsibilities and the [image gallery](https://wytagnes0701.github.io/portfolio-web/gallery/2). | Switch industries to compare roles, or explore [education and qualifications](https://wytagnes0701.github.io/portfolio-web/education). |
+
+For a different side of Agnes’s work, browse [Japan travel videos by topic](https://wytagnes0701.github.io/portfolio-web/youtube). The [contact page](https://wytagnes0701.github.io/portfolio-web/contact) lists separate channels for software enquiries and creator collaborations.
 
 ## Engineering
+
+The web app shares project IDs, media names and display order with the original Android portfolio. Each project has a direct URL that visitors can bookmark or share.
 
 | Layer | Technology | Design choice |
 | --- | --- | --- |
@@ -74,7 +84,7 @@ npm run dev
 
 ## Credits
 
-Created by [Agnes Wong](https://github.com/wytagnes0701). See [third-party notices](THIRD_PARTY_NOTICES.md) for libraries, fonts and media.
+[Agnes Wong](https://github.com/wytagnes0701) adapted her Android portfolio for the web through **Vibe Coding** with **Grok** in **Cursor**. See [third-party notices](THIRD_PARTY_NOTICES.md) for libraries, fonts and media.
 
 ## License and reuse
 
