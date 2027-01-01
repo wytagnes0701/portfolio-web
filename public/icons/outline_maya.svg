@@ -1,9 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 22" width="24" height="22">
-  <path d="M16.7969,0.6406L23.9961,0.6406L14.375,17.7852C14.375,17.7852 12.75,13.2422 12.0547,11.6211" fill="#4A403A"/>
-  <path d="M18.5742,21.8359L23.9961,21.8359L23.9961,0.6406C23.9922,11.7188 19.1641,21.8359 18.5742,21.8359ZM18.5742,21.8359" fill="#4A403A"/>
-  <path d="M14.375,17.7852L9.8945,17.7852L0.0078,0.6406C1.7617,0.4258 5.2617,0.1367 7,0ZM14.375,17.7852" fill="#4A403A"/>
-  <path d="M5.7422,11.0156C4.2578,16.6719 0.0039,22.0039 0.0078,22C4.9336,22 5.9961,21.3086 5.9961,20.9453C5.9961,20.7422 5.9961,14.4336 5.9961,11.4453C5.9102,11.3047 5.8281,11.1602 5.7422,11.0156ZM5.7422,11.0156" fill="#4A403A"/>
-  <path d="M0.0078,0.6406L0.0078,22C2.7031,17.7031 4.2734,14.8945 5.6641,10.8867C2.2383,5.0469 0.0078,0.6406 0.0078,0.6406ZM0.0078,0.6406" fill="#4A403A"/>
-  <path d="M18.1992,21L18.5742,21.8359L18.5742,10.707L18.1992,11.3086" fill="#4A403A"/>
-  <path d="M18.5547,10.7305L18.5547,21.8008L18.5664,21.8359C18.957,21.8359 23.9922,9.8555 23.9922,0.6406C23.9922,0.6406 20.918,6.8242 18.5547,10.7305ZM18.5547,10.7305" fill="#4A403A"/>
+  <defs>
+    <linearGradient id="fill0" gradientUnits="userSpaceOnUse" x1="11.717042" y1="9.938721" x2="25.352987" y2="7.3829546">
+      <stop offset="0" stop-color="#0F6067"/>
+      <stop offset="0.5" stop-color="#05ABAC"/>
+      <stop offset="1" stop-color="#58BEC4"/>
+    </linearGradient>
+    <linearGradient id="fill1" gradientUnits="userSpaceOnUse" x1="21.261978" y1="22.065483" x2="23.211683" y2="0.57727045">
+      <stop offset="0" stop-color="#117C83"/>
+      <stop offset="0.5" stop-color="#21B5B5"/>
+      <stop offset="1" stop-color="#7ED4D4"/>
+    </linearGradient>
+    <linearGradient id="fill2" gradientUnits="userSpaceOnUse" x1="9.9801655" y1="0.9336842" x2="4.8359284" y2="16.199799">
+      <stop offset="0" stop-color="#9ACCD3"/>
+      <stop offset="0.5" stop-color="#72AEB3"/>
+      <stop offset="1" stop-color="#317D7F"/>
+    </linearGradient>
+    <linearGradient id="fill3" gradientUnits="userSpaceOnUse" x1="-1.2196985" y1="18.360611" x2="7.413287" y2="15.6559">
+      <stop offset="0" stop-color="#21626E"/>
+      <stop offset="0.5" stop-color="#157C84"/>
+      <stop offset="1" stop-color="#03A3A5"/>
+    </linearGradient>
+    <linearGradient id="fill4" gradientUnits="userSpaceOnUse" x1="5.530473" y1="6.354951" x2="-5.5170307" y2="16.288479">
+      <stop offset="0" stop-color="#0B7C81"/>
+      <stop offset="0.5" stop-color="#068D90"/>
+      <stop offset="1" stop-color="#16B1B1"/>
+    </linearGradient>
+    <linearGradient id="fill5" gradientUnits="userSpaceOnUse" x1="15.747594" y1="18.476706" x2="21.39412" y2="14.067764">
+      <stop offset="0" stop-color="#0A8A8F"/>
+      <stop offset="0.5" stop-color="#0F7C82"/>
+      <stop offset="1" stop-color="#1A5964"/>
+    </linearGradient>
+    <linearGradient id="fill6" gradientUnits="userSpaceOnUse" x1="24.29731" y1="13.057337" x2="18.293692" y2="9.440021">
+      <stop offset="0" stop-color="#256A77"/>
+      <stop offset="0.5" stop-color="#0D9499"/>
+      <stop offset="1" stop-color="#06A0A2"/>
+    </linearGradient>
+  </defs>
+  <path d="M16.7969,0.6406L23.9961,0.6406L14.375,17.7852C14.375,17.7852 12.75,13.2422 12.0547,11.6211" fill="url(#fill0)"/>
+  <path d="M18.5742,21.8359L23.9961,21.8359L23.9961,0.6406C23.9922,11.7188 19.1641,21.8359 18.5742,21.8359ZM18.5742,21.8359" fill="url(#fill1)"/>
+  <path d="M14.375,17.7852L9.8945,17.7852L0.0078,0.6406C1.7617,0.4258 5.2617,0.1367 7,0ZM14.375,17.7852" fill="url(#fill2)"/>
+  <path d="M5.7422,11.0156C4.2578,16.6719 0.0039,22.0039 0.0078,22C4.9336,22 5.9961,21.3086 5.9961,20.9453C5.9961,20.7422 5.9961,14.4336 5.9961,11.4453C5.9102,11.3047 5.8281,11.1602 5.7422,11.0156ZM5.7422,11.0156" fill="url(#fill3)"/>
+  <path d="M0.0078,0.6406L0.0078,22C2.7031,17.7031 4.2734,14.8945 5.6641,10.8867C2.2383,5.0469 0.0078,0.6406 0.0078,0.6406ZM0.0078,0.6406" fill="url(#fill4)"/>
+  <path d="M18.1992,21L18.5742,21.8359L18.5742,10.707L18.1992,11.3086" fill="url(#fill5)"/>
+  <path d="M18.5547,10.7305L18.5547,21.8008L18.5664,21.8359C18.957,21.8359 23.9922,9.8555 23.9922,0.6406C23.9922,0.6406 20.918,6.8242 18.5547,10.7305ZM18.5547,10.7305" fill="url(#fill6)"/>
 </svg>

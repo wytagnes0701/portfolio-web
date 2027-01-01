@@ -67,8 +67,15 @@ export function ProjectDetailPage() {
       </div>
     ) : null
 
-  const projectLinks = repository && (
-    <a className="btn-ink mt-5" href={repository} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+  const projectActions = (
+    <div className="mt-8 flex flex-wrap items-center gap-3">
+      {repository && (
+        <a className="btn-ink" href={repository} target="_blank" rel="noopener noreferrer">
+          View on GitHub ↗
+        </a>
+      )}
+      {backButton(videos.length > 0 ? 'hidden lg:inline-flex' : '')}
+    </div>
   )
 
   const furtherInfo =
@@ -96,9 +103,8 @@ export function ProjectDetailPage() {
         </div>
       ) : null}
       {skillsRow}
-      {projectLinks}
       {furtherInfo}
-      {backButton('mt-8 hidden lg:inline-flex')}
+      {projectActions}
     </div>
   ) : (
     <div>
@@ -117,9 +123,8 @@ export function ProjectDetailPage() {
         </section>
       ) : null}
       {skillsRow}
-      {projectLinks}
       {furtherInfo}
-      {backButton('mt-8')}
+      {projectActions}
     </div>
   )
 
