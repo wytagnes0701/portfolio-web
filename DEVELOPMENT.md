@@ -2,7 +2,20 @@
 
 [Setup](docs/INSTALLATION.md) · [Architecture](ARCHITECTURE.md) · [Verification](docs/VERIFICATION.md)
 
-Use Node.js 22, npm and Python 3. Keep package-lock.json in sync. Run `npm run dev` for Vite, `npm run lint` for Oxlint and `npm run build` for TypeScript and Vite. Preview the generated dist directory with `npm run preview`.
+Use Node.js 22.x from 22.12.0, npm and Python 3. Install Google Chrome for browser checks. Use `npm ci` for a clean install. When changing dependencies, include the matching lockfile update.
+
+## Local workflow
+
+| Command | Result |
+| --- | --- |
+| `npm run dev` | Starts Vite with the [development database](docs/INSTALLATION.md). |
+| `npm run lint` | Runs Oxlint. |
+| `npm run build` | Type-checks the app and builds `dist/`. Local builds skip the Actions-only test hook. |
+| `npm run preview` | Serves the last build. Rebuild after changing browser configuration. |
+
+For a normal interactive preview, build with your development URL and the default base path. The [automated test build](docs/VERIFICATION.md#automated-checks) uses a URL that only works inside the test.
+
+## Where to make changes
 
 | Change | Start here |
 | --- | --- |

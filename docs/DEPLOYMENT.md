@@ -20,6 +20,23 @@ The build sets `VITE_BASE_PATH=/portfolio-web`. Vite normalizes the trailing sla
 
 Documentation-only changes skip packaging and deployment. Changes to `public/`, workflows, application code or mixed paths require the full build. Manual runs force the full path. Use a manual run on main after changing configuration.
 
+## Deploying an authorized fork
+
+1. Review [reuse permissions](../COPYRIGHT.md). Replace personal data, branding, media and hard-coded profile links with approved material before publishing.
+2. Configure your own [database and public fields](INSTALLATION.md). The private sync job belongs to the original site and is not included in a clone.
+3. In repository settings, select [GitHub Actions as the Pages source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Add your own Actions secrets listed above. No Firebase Auth settings are needed by the current client.
+4. For a project site, set the workflow base to `/<repository-name>`. Use `/` for a site served at the domain root. Update the matching base and deployed origin in [smoke.mjs](../scripts/smoke.mjs), its content assertions, the [verification command](VERIFICATION.md) and public links in the guides.
+5. If the default branch differs from `main`, update the push trigger and both deployment conditions. Run the workflow manually and check a direct project URL after deployment.
+
+## Which change needs a deployment?
+
+| Change | How it reaches visitors |
+| --- | --- |
+| Application, local images or build settings | Build and deploy Pages. Changing an Actions secret alone requires a manual run. |
+| Approved portfolio text | The private sync updates the public snapshot, then the browser refreshes it. |
+| Contact information | A maintainer edits the separate directory. Refresh the page to verify. |
+| Markdown or documentation screenshots | The repository displays the update. The workflow skips the site build for recognized documentation-only changes. |
+
 ## Release check
 
 Check the **deploy** job and run the [release checks](VERIFICATION.md#release-checks). Compare the deployed revision with the most recent application change. If a release fails, revert the offending change in a new commit and check the replacement deployment. Never roll back to a build that contains retired credentials.

@@ -31,3 +31,10 @@ Caveat gives small handwritten accents, Zen Kaku Gothic New sets headings and No
 [Project grid](images/projects.png) · [Detail and carousel](images/project-detail.png) · [Gallery](images/gallery.png)
 
 Use shared tokens and existing components first. Check text contrast, zoom, touch targets and content order before merging. The screenshots document layout. Test accessibility separately.
+
+## Reviewing a layout change
+
+1. Compare the affected component with its desktop and mobile examples above. Use shared [theme tokens](../src/index.css) for repeated colours and spacing.
+2. Check at 320 and 390 pixels with a long link, mixed Chinese and English text and enlarged browser text. Make sure the page does not scroll sideways.
+3. Navigate by keyboard and verify focus remains visible. Open a gallery image, close it and check where focus lands.
+4. Check contrast and reduced-motion preferences separately. Record any gaps in the pull request. The [automated checks](VERIFICATION.md) cover contact overflow at multiple widths.

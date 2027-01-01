@@ -6,6 +6,8 @@
 
 ![Homepage with links to work, experience, education and the channel](images/overview.png)
 
+On a phone, tap **Menu** to move between sections. No account is required. If the first load fails, check your connection and choose **Try again**. If you see **Showing the last loaded portfolio**, you can continue reading and choose **Retry update** later.
+
 ## Find a project
 
 1. Choose **See selected work**, then **View all projects**. On a phone, **Menu → Portfolio** takes you to the selected work section.
@@ -13,6 +15,8 @@
 3. Select a card to open the project. Remove a filter chip to widen the results, or open **Filter → Reset** to clear both.
 
 ![Project browser on desktop](images/projects.png)
+
+To share a specific project, open its card and copy the address from your browser. Year and type filters apply only to your current view.
 
 ## Gallery
 
@@ -40,4 +44,4 @@ Choose **更多** from the homepage. On the channel page, select a topic tag to 
 
 Open [Contact](https://wytagnes0701.github.io/portfolio-web/contact) or choose **Contact** from the homepage navigation. **Developer** offers email, WhatsApp, LinkedIn, Web CV and GitHub. **YouTuber** lists channel links and the collaboration email. The channel page also includes **商業合作**.
 
-Email opens your configured mail app. WhatsApp opens a conversation link. You choose whether to send a message.
+Available links depend on the public directory. If a link is missing, reload or use another listed channel. Email opens your configured mail app. WhatsApp opens a conversation link. You choose whether to send a message.

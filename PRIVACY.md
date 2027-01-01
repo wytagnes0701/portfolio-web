@@ -13,3 +13,9 @@ The website displays selected projects, work history, education and creator cont
 Choosing a contact link opens an external service or a mail application. The site does not send messages on your behalf. Video thumbnails, embedded players and optional statistics can contact Google or YouTube.
 
 [GitHub privacy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) · [Google privacy](https://policies.google.com/privacy)
+
+## Refresh and removal
+
+While a page is visible, the browser requests both database paths every five minutes. Returning to the tab also triggers a refresh. A failed portfolio refresh can leave earlier content on screen. A failed contact request clears directory entries from that view.
+
+To request a correction or removal, use the [developer contact](https://wytagnes0701.github.io/portfolio-web/contact) and identify the page and field. Avoid reposting personal details in an issue. For unintended disclosure, use [private reporting](SECURITY.md). Removing a public record cannot recall copies already downloaded by others.

@@ -2,6 +2,17 @@
 
 [Architecture](../ARCHITECTURE.md) · [Parser](../src/data/snapshot.ts) · [Types](../src/data/types.ts)
 
+## Minimum valid snapshot
+
+The [parser](../src/data/snapshot.ts) expects a JSON object with the following records in the same response.
+
+- `Portfolio` contains at least one project with a numeric `ID` or `Id`.
+- `WorkingExperience` contains at least one role with a numeric `Id` or `ID`.
+- `Education` contains at least one qualification with a numeric `Id` or `ID`.
+- `YoutubeChannel.Handle` is present and non-empty.
+
+Numeric strings also work for IDs. Use unique IDs within each collection. The project lookup returns the first matching ID. An empty collection or a collection with no valid IDs fails the whole snapshot. Contacts, videos and a YouTube API key are optional.
+
 ## Shared records
 
 The main portfolio comes from `/publicPortfolio.json`. The table lists its children. Coordinate changes with the Android client before renaming fields. Preserve numeric IDs and ordering. Adding optional fields is safer than reusing existing IDs.
@@ -24,7 +35,19 @@ The browser fetches `/publicContacts.json` independently. The [contact parser](.
 | Developer | `Email`, `WhatsApp`, `LinkedIn`, `Web` |
 | Creator | `CollabEmail`, `ChannelUrl`, `InstagramHandle`, `InstagramUrl`, `FacebookHandle`, `FacebookUrl` |
 
-Use an international number with country code and HTTPS links. GitHub and the YouTube handle provide fallback links. In development, use reserved addresses such as `hello@example.org`. See [contact publication](DEPLOYMENT.md#publish-contact-details).
+Use strings for all fields. WhatsApp accepts 8–15 digits after whitespace removal, with an optional leading `+`. Include the country code. URLs must use HTTPS and contain no embedded credentials. LinkedIn, YouTube, Instagram and Facebook URLs must use the corresponding service domain or a subdomain. Supply both a handle and a URL for each Instagram or Facebook entry.
+
+Example for the separate `/publicContacts` child
+
+```json
+{
+  "Email": "hello@example.org",
+  "CollabEmail": "video@example.org",
+  "Web": "https://example.org/cv"
+}
+```
+
+GitHub and the YouTube handle provide fallback links. In development, use reserved addresses such as `hello@example.org`. See [contact publication](DEPLOYMENT.md#publish-contact-details).
 
 ## Development fixture
 
@@ -46,4 +69,4 @@ Use only in an isolated development database. Resource stems resolve through the
 
 ## Channel enrichment
 
-The public handle supplies a fallback channel link. The [YouTube adapter](../src/data/youtube.ts) optionally overlays counts and up to 50 recent uploads, filtering out durations at or below three minutes. Matching video IDs retain tags. New uploads appear in the unfiltered list. Missing keys, request errors and hidden subscriber counts fall back to database values where available.
+The public handle supplies a fallback channel link. The [YouTube adapter](../src/data/youtube.ts) optionally overlays counts and up to 50 recent uploads, filtering out videos at or below three minutes when duration data is available. If the duration request fails, the list can include short videos. Matching video IDs retain tags. New uploads appear in the unfiltered list. Missing keys, request errors and hidden subscriber counts fall back to database values where available.

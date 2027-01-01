@@ -20,6 +20,30 @@ flowchart LR
 
 [App](src/App.tsx) uses BrowserRouter under the Vite base. [PortfolioProvider](src/data/PortfolioContext.tsx) starts two independent anonymous REST reads. The main snapshot enables the [routes](src/portfolioRoutes.tsx). Contact loading and YouTube enrichment can finish later. The browser sends no database credentials.
 
+## What changes independently
+
+The [Pages workflow](.github/workflows/pages.yml) packages the React application and local media. The [private publisher](docs/DEPLOYMENT.md#publish-content-independently-of-pages) runs outside this repository. It can update a description without shipping JavaScript. A new cover needs a deployed file and a [media mapping](src/data/portfolio-images.ts) before the published record references it.
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant D as Realtime Database
+  participant Y as YouTube
+  par Required snapshot
+    B->>D: GET /publicPortfolio.json
+    D-->>B: Projects, career, education and channel
+  and Optional directory
+    B->>D: GET /publicContacts.json
+    D-->>B: Approved contact fields
+  end
+  opt Channel available and browser key configured
+    B->>Y: Request statistics and uploads
+    Y-->>B: Available channel data
+  end
+```
+
+The first valid [snapshot](docs/DATA_MODEL.md#minimum-valid-snapshot) unlocks navigation immediately. Contact and video requests never block it. YouTube enrichment runs when the handle or channel ID changes, including initial load. The five-minute timer refreshes only the two database paths.
+
 ## Loading and refresh
 
 | Request | Behaviour on failure |
@@ -28,7 +52,7 @@ flowchart LR
 | Contacts, 10 seconds | Clear the directory. GitHub and the channel link remain available from other public data. |
 | YouTube enrichment | Use published video metadata and counts. |
 
-Visible pages refresh Firebase data every five minutes and when the tab becomes visible. The [15-minute publisher](docs/DEPLOYMENT.md#publish-content-independently-of-pages) updates the portfolio only. The contact directory has its own review process.
+Visible pages refresh Firebase data every five minutes and when the tab becomes visible. Each request omits credentials and bypasses the browser HTTP cache. A failed refresh keeps the last valid portfolio in memory until a successful update or page reload.
 
 ## Route map
 
