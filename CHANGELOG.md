@@ -4,7 +4,11 @@
 
 Dates use YYYY-MM-DD. Entries describe repository changes. The package version is listed separately where known.
 
-## Unreleased
+## 2027-01-01
+
+- Feature Lykos on the homepage and project list. Add a GitHub link, seven skill icons for the project and four gallery images.
+- Support multiple categories per project, derive years from project data and preserve the original order within each group.
+- Check the filters and gallery at phone, tablet and desktop widths.
 
 - Add an All Rights Reserved notice for original work and clarify third-party rights.
 - Expand the engineering overview, installation instructions, data requirements and troubleshooting guide.

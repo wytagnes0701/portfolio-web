@@ -19,12 +19,19 @@ The main portfolio comes from `/publicPortfolio.json`. The table lists its child
 
 | Path | Fields and conversion |
 | --- | --- |
-| `Portfolio` | Numeric `ID` or `Id`, `Title`, `BasicInfo`, `Description`, `Cover`, `ImgURL`, `TagIndex`, `VidURL` and `TypeID`. Numeric keys determine display order. Routes look up the record ID. |
+| `Portfolio` | Numeric `ID` or `Id`, `Title`, `BasicInfo`, `Description`, `Cover`, `ImgURL`, `TagIndex`, `VidURL`, `TypeID` and optional `Featured`. The client preserves numeric key order within each featured group. Routes look up the record ID. |
 | `WorkingExperience` | `Id`, `Year` and `Title` lists, plus `Description`. The [sorter](../src/data/experience.ts) orders roles and assigns categories. |
 | `Education` | `Id`, `Year`, `Title`, `Subtitle` and `Description`. Higher IDs appear first. |
 | `YoutubeChannel` | `Handle`, `ChannelId`, channel copy, counts, `Pillars`, `Tags` and `Videos`. Each video needs an `Id`. |
 
 The [scheduled publisher](DEPLOYMENT.md#publish-content-independently-of-pages) excludes Contact, collaboration fields and external project links. New records require explicit opt-in. Keep exam results private. Never add private descendants to the public node.
+
+## Project discovery
+
+- `TypeID` accepts a single number or an array. Lykos uses `[9, 10]` for Software Development and Agentic Coding. Legacy IDs 1–8 keep their meanings.
+- The client extracts distinct four-digit years from `BasicInfo` and lists them newest first. A selected year and type must both match.
+- Only boolean `Featured: true` moves a project to the front. The home page takes the first six sorted records. Featuring never grants publication.
+- Lykos uses record ID `42`, artwork prefix `portfolio_43_` and skill indices `[42, 7, 43, 44, 45, 46, 47]`. The [detail page](../src/pages/ProjectDetailPage.tsx) maps approved IDs to fixed GitHub destinations. The publisher excludes `FurtherInfo` and rejects free-text URLs.
 
 ## Public contacts
 

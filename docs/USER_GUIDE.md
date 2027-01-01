@@ -18,6 +18,12 @@ On a phone, tap **Menu** to move between sections. No account is required. If th
 
 To share a specific project, open its card and copy the address from your browser. Year and type filters apply only to your current view.
 
+## Explore Lykos
+
+Choose **2026** with either **Software Development** or **Agentic Coding**. Open [Lykos (macOS)](https://wytagnes0701.github.io/portfolio-web/project/42) and choose **View on GitHub** for the source. Its [gallery](https://wytagnes0701.github.io/portfolio-web/gallery/42) includes Clean, a Dry-Run report and a static menu bar example.
+
+![Lykos project and technology icons](images/lykos.png)
+
 ## Gallery
 
 Open [AURALBOOK](https://wytagnes0701.github.io/portfolio-web/project/2). Use **Info** to look up the skill icons. Swipe between available images or choose **Gallery** to see all thumbnails. Select one to enlarge it, then close the dialog to return.

@@ -54,6 +54,10 @@ The first valid [snapshot](docs/DATA_MODEL.md#minimum-valid-snapshot) unlocks na
 
 Visible pages refresh Firebase data every five minutes and when the tab becomes visible. Each request omits credentials and bypasses the browser HTTP cache. A failed refresh keeps the last valid portfolio in memory until a successful update or page reload.
 
+## Project order and links
+
+The [snapshot parser](src/data/snapshot.ts) normalizes scalar and array categories, extracts years and places featured projects first with a stable sort. Both the home page and the project list use the same ordered collection. Filters keep the original IDs, so galleries and approved repository links remain attached to their projects. See [project discovery](docs/DATA_MODEL.md#project-discovery).
+
 ## Route map
 
 | Route | Purpose |

@@ -1,6 +1,6 @@
 # <img src="docs/images/logo.png" width="46" alt=""> Agnes Wong · Portfolio
 
-**Android apps, interactive installations and Japan travel videos by Agnes Wong, a software engineer based in Hong Kong.**
+**macOS utilities, Android apps, interactive installations and Japan travel videos by Agnes Wong, a software engineer based in Hong Kong.**
 
 [**Open the portfolio ↗**](https://wytagnes0701.github.io/portfolio-web/) · [Screenshots](#screenshots) · [Engineering](#engineering) · [Quick start](#quick-start) · [Documentation](#documentation)
 
@@ -18,11 +18,19 @@
 Filter by year or project type, then open a card to see the work behind it. The same collection appears in a three-column grid on desktop and a single column on a phone.
 
 <p align="center">
-  <a href="docs/images/projects.png"><img src="docs/images/projects.png" width="69%" alt="Desktop project grid with SoePay, PayServer, AURALBOOK and interactive games"></a>
-  <a href="docs/images/mobile.png"><img src="docs/images/mobile.png" width="29%" alt="Mobile project list with Menu and Filter controls above stacked project cards"></a>
+  <a href="docs/images/projects.png"><img src="docs/images/projects.png" width="69%" alt="Desktop project grid with Lykos featured ahead of SoePay and PayServer"></a>
+  <a href="docs/images/mobile.png"><img src="docs/images/mobile.png" width="29%" alt="Mobile project list with Lykos featured above SoePay"></a>
 </p>
 
 [Browse all projects ↗](https://wytagnes0701.github.io/portfolio-web/projects) · [View the full screenshot guide](docs/USER_GUIDE.md)
+
+### Featured project · Lykos for macOS
+
+Agnes built [Lykos](https://github.com/wytagnes0701/lykos) for Apple silicon Macs. Its Dry-Run report estimates reclaimable space and identifies protected files and active processes before cleanup. The menu bar shows system activity at a glance.
+
+[![Lykos case study with the Midnight Wolf icon, development notes and seven technology icons](docs/images/lykos.png)](docs/images/lykos.png)
+
+[Read the case study ↗](https://wytagnes0701.github.io/portfolio-web/project/42) · [See Clean, Dry-Run and the menu bar ↗](https://wytagnes0701.github.io/portfolio-web/gallery/42) · [View source on GitHub ↗](https://github.com/wytagnes0701/lykos)
 
 ### Project details and career history
 

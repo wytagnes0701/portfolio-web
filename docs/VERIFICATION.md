@@ -32,6 +32,7 @@ A successful local run ends with a message beginning **Passed public contacts**.
 The deployed test targets the original Pages site. It expects **SoePay** at project ID `0`, two email links on Contact, WhatsApp, Web CV, LinkedIn, GitHub, Instagram and Facebook, plus email and WhatsApp on the channel page. If approved content changes, review the assertions before treating a failure as a regression. Never republish withdrawn details just to satisfy a test.
 
 1. Run `node scripts/smoke.mjs --deployed` after Pages deployment. It checks the live home, project reload, contacts, channel, retired entry redirects and network paths without sending messages.
+   With Lykos published, run `node scripts/smoke.mjs --deployed --lykos` to check featured order, both categories, the GitHub destination, skill icons and gallery at four widths. The local run always exercises these checks against fixtures.
 2. Test navigation and overflow at phone, tablet and desktop widths. Use the keyboard to open the menu and dismiss a gallery dialog.
 3. Filter by year, inspect the results, reset and open a project. Switch between gallery thumbnails.
 4. Confirm contact links use the right destinations without sharing the values in logs. In development, deny the contact read and confirm the rest of the portfolio still loads.
