@@ -244,6 +244,7 @@ export function Tabs({
           key={item.id}
           type="button"
           onClick={() => onChange(index)}
+          aria-pressed={value === index}
           className={cx('tab-btn', value === index && 'is-active')}
         >
           {item.label}

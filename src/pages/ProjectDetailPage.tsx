@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { TechoDialog } from '../components/Dialogs'
-import { BackLink, Copy, CopyList, CoverPager, Heading, IconButton, InkButton, LinkifiedLine, PageWrap, SkillIcon, Thumbnail, YoutubeEmbed } from '../components/ui'
+import { BackLink, Copy, CopyList, CoverPager, Heading, IconButton, InkButton, LinkifiedLine, PageWrap, SkillIcon, Tabs, Thumbnail, YoutubeEmbed } from '../components/ui'
 import { usePortfolio } from '../data/portfolio-context'
 import { SKILLS, skillsFromTagIndex } from '../data/skills'
 import { strings } from '../data/strings'
@@ -9,6 +9,67 @@ import { publicUrl } from '../lib/format'
 
 // Keep repository destinations independent of user-supplied text.
 const repositories = new Map([[42, 'https://github.com/wytagnes0701/lykos']])
+
+const lykosTour = 'https://wytagnes0701.github.io/lykos/'
+
+function LykosTour() {
+  const video = useRef<HTMLVideoElement>(null)
+  const [started, setStarted] = useState(false)
+
+  return (
+    <figure>
+      <div className="site-card overflow-hidden">
+        <video
+          ref={video}
+          aria-label="Lykos product tour"
+          className="aspect-video w-full bg-ink"
+          controls={started}
+          playsInline
+          preload="none"
+          poster={lykosTour + 'poster.jpg'}
+          src={lykosTour + 'tour.mp4'}
+        />
+        {!started && (
+          <button
+            type="button"
+            aria-label="Play Lykos tour with sound"
+            className="group absolute inset-0 grid place-items-center bg-black/10 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+            onClick={() => {
+              setStarted(true)
+              void video.current?.play().catch(() => setStarted(false))
+            }}
+          >
+            <span className="grid size-14 place-items-center rounded-full bg-paper text-ink shadow-lg transition-transform group-hover:scale-105">
+              <svg viewBox="0 0 24 24" className="size-7 fill-current" aria-hidden="true">
+                <path d="M7 4v16l13-8z" />
+              </svg>
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-sm">
+        <span>Product tour · 50 seconds · 1080p</span>
+        <a className="underline underline-offset-4" href={lykosTour} target="_blank" rel="noopener noreferrer">
+          Open player ↗
+        </a>
+      </figcaption>
+    </figure>
+  )
+}
+
+function LykosMedia({ children }: { children: ReactNode }) {
+  const [selection, setSelection] = useState(0)
+  return (
+    <>
+      <Tabs
+        items={[{ id: 'tour', label: 'Video' }, { id: 'images', label: 'Screenshots' }]}
+        value={selection}
+        onChange={setSelection}
+      />
+      {selection === 0 ? <LykosTour /> : children}
+    </>
+  )
+}
 
 function displayBasicInfo(text: string) {
   return text.replace(/\s+(?=(Date:|Position involved:|Keywords:))/g, '\n').trim()
@@ -164,7 +225,7 @@ export function ProjectDetailPage() {
         </div>
         <ProjectSplit
           hasVideo={videos.length > 0}
-          media={media}
+          media={project.id === 42 ? <LykosMedia>{media}</LykosMedia> : media}
           copy={copy}
           rest={restVideos}
           mobileBack={

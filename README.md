@@ -28,9 +28,9 @@ Filter by year or project type, then open a card to see the work behind it. The 
 
 Agnes built [Lykos](https://github.com/wytagnes0701/lykos) for Apple silicon Macs. Its Dry-Run report estimates reclaimable space and identifies protected files and active processes before cleanup. The menu bar shows system activity at a glance.
 
-[![Lykos case study with the Midnight Wolf icon, development notes and seven technology icons](docs/images/lykos.png)](docs/images/lykos.png)
+[![Lykos case study with a product tour, development notes and seven technology icons](docs/images/lykos.png)](docs/images/lykos.png)
 
-[Read the case study ↗](https://wytagnes0701.github.io/portfolio-web/project/42) · [See Clean, Dry-Run and the menu bar ↗](https://wytagnes0701.github.io/portfolio-web/gallery/42) · [View source on GitHub ↗](https://github.com/wytagnes0701/lykos)
+[Watch the 50-second tour and read the case study ↗](https://wytagnes0701.github.io/portfolio-web/project/42) · [See Clean, Dry-Run and the menu bar ↗](https://wytagnes0701.github.io/portfolio-web/gallery/42) · [View source on GitHub ↗](https://github.com/wytagnes0701/lykos)
 
 ### Project details and career history
 

@@ -20,7 +20,7 @@ To share a specific project, open its card and copy the address from your browse
 
 ## Explore Lykos
 
-Choose **2026** with either **Software Development** or **Agentic Coding**. Open [Lykos (macOS)](https://wytagnes0701.github.io/portfolio-web/project/42) and choose **View on GitHub** for the source. Its [gallery](https://wytagnes0701.github.io/portfolio-web/gallery/42) includes Clean, a Dry-Run report and a static menu bar example.
+Choose **2026** with either **Software Development** or **Agentic Coding**. Open [Lykos (macOS)](https://wytagnes0701.github.io/portfolio-web/project/42) and press **Play** to watch the 50-second tour with sound. Choose **Screenshots** to stop playback and browse the images, **Open player** to watch in a separate tab or **View on GitHub** for the source. Its [gallery](https://wytagnes0701.github.io/portfolio-web/gallery/42) includes Clean, a Dry-Run report and a static menu bar example.
 
 ![Lykos project and technology icons](images/lykos.png)
 
